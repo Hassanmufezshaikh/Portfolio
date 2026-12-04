@@ -84,7 +84,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -98,6 +98,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <a href="#main" className="skip-link">Skip to content</a>
         <LenisProvider>{children}</LenisProvider>
       </body>
     </html>

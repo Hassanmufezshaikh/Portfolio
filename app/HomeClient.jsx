@@ -13,7 +13,7 @@ export default function HomeClient({ hasResume, latestPosts }) {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero hasResume={hasResume} />
         <About />
         <Experience />

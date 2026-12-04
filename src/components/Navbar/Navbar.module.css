@@ -51,8 +51,8 @@
   font-size: 13px;
   letter-spacing: -0.02em;
   color: var(--color-on-accent);
-  background: var(--color-accent);
-  box-shadow: 0 0 16px var(--color-accent-glow);
+  background: var(--color-brand);
+  box-shadow: 0 0 16px var(--color-brand-glow);
   line-height: 1;
 }
 

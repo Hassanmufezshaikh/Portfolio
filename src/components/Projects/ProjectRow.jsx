@@ -2,7 +2,7 @@ import styles from "./ProjectRow.module.css";
 
 /* One project. Featured projects (with a screenshot) get a large image row;
    the rest render as compact text rows. */
-function ProjectRow({ name, category, year, description, stack = [], image, links = [] }) {
+function ProjectRow({ name, category, year, description, stack = [], image, links = [], priority = false }) {
   const featured = Boolean(image);
 
   return (
@@ -41,7 +41,14 @@ function ProjectRow({ name, category, year, description, stack = [], image, link
 
       {featured && (
         <div className={styles.imageWrap}>
-          <img src={image} alt={`Screenshot of ${name}`} loading="lazy" width="1280" height="769" />
+          <img
+            src={image}
+            alt={`Screenshot of ${name}`}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            width="1280"
+            height="769"
+          />
         </div>
       )}
     </article>

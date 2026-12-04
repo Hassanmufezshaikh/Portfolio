@@ -10,8 +10,8 @@ function Projects() {
       <p className={styles.intro}>{content.intro}</p>
 
       <div className={styles.list}>
-        {content.items.map((project) => (
-          <ProjectRow key={project.name} {...project} />
+        {content.items.map((project, i) => (
+          <ProjectRow key={project.name} {...project} priority={i === 0} />
         ))}
       </div>
     </section>

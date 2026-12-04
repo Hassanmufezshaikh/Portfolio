@@ -15,7 +15,11 @@ function getNotes() {
     .map((file) => {
       const { attributes: a, body } = fm(fs.readFileSync(path.join(notesDir, file), "utf-8"));
       const words = body.split(/\s+/).filter(Boolean).length;
-      const plain = body.replace(/[#*_`>[\]()!-]/g, "").replace(/\s+/g, " ").trim();
+      const plain = body
+        .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "") // list markers
+        .replace(/[#*_`>[\]()!]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
       return {
         slug: a.slug ?? slugify(file.replace(/\.md$/, "")),
         title: a.title,

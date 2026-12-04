@@ -48,7 +48,7 @@ function BlogList({ posts }) {
                     <SourceIcon source={post.source} />
                     {LABELS[post.source]}
                   </span>
-                  <span>{post.readingTime} min read</span>
+                  {post.readingTime >= 2 && <span>{post.readingTime} min read</span>}
                 </p>
                 <h2 className={styles.cardTitle}>{post.title}</h2>
                 <p className={styles.excerpt}>{post.excerpt}</p>

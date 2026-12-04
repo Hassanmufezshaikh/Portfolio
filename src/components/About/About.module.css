@@ -73,6 +73,12 @@
   color: var(--color-muted);
 }
 
+.certLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Right column */
 .rightCol {
   display: flex;

@@ -3,11 +3,11 @@
   "pullQuote": "I like owning a feature end to end, from the API to the last pixel.",
   "bio": [
     "I'm a full stack developer with 3+ years of experience building production web apps with React, Next.js, TypeScript, Python and FastAPI. Today I'm a Senior System Engineer in the AI Excellence Team at Infosys BPM, building LLM-powered enterprise applications and agent workflows with Google ADK and Gemini.",
-    "Before that I spent two years at Future Education, where I shipped an LMS rolled out to 10,000+ tablets and integrated 40+ REST APIs. Outside work I build my own products, like Supariwale, a trading platform for areca nut traders."
+    "Before that I spent two years at Future Education, where I built React apps, managed the rollout of an LMS to 10,000+ tablets and integrated 40+ REST APIs. Outside work I build my own products, like Supariwale, a trading platform for areca nut traders."
   ],
   "highlights": [
     { "value": "3+", "label": "years shipping production code" },
-    { "value": "10k+", "label": "tablets running an LMS I built" },
+    { "value": "10k+", "label": "tablets running an LMS I rolled out" },
     { "value": "40+", "label": "REST APIs integrated" },
     { "value": "60%", "label": "fewer fetch-related failures" }
   ],

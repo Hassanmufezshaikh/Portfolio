@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className={styles.container}>
+    <main id="main" tabIndex={-1} className={styles.container}>
       <span className={styles.code}>404</span>
       <h1 className={styles.heading}>Page not found</h1>
       <p className={styles.text}>
@@ -16,6 +16,6 @@ export default function NotFound() {
       <Link href="/" className={styles.link}>
         Back to the homepage
       </Link>
-    </div>
+    </main>
   );
 }
