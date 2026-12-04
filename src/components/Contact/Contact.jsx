@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useContext } from 'react'
+import { useRef, useContext, useState, useEffect } from 'react'
 import { LenisContext } from '../../providers/LenisProvider'
+import { GMAIL_COMPOSE_URL } from '../../content/site'
 import content from '../../content/contact.json'
 import styles from './Contact.module.css'
 
@@ -10,6 +11,24 @@ const ICONS = new Set(['X / Twitter', 'GitHub', 'LinkedIn'])
 function Contact({ hasResume = false }) {
   const sectionRef = useRef(null)
   const lenisRef = useContext(LenisContext)
+  const [copied, setCopied] = useState(false)
+
+  // Reset the "Copied" label after a moment.
+  useEffect(() => {
+    if (!copied) return
+    const t = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(t)
+  }, [copied])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(content.email)
+      setCopied(true)
+    } catch {
+      // Clipboard blocked (old browser or insecure context): fall back to mail.
+      window.location.href = `mailto:${content.email}`
+    }
+  }
 
   const handleNavClick = (e, href) => {
     e.preventDefault()
@@ -36,15 +55,20 @@ function Contact({ hasResume = false }) {
 
         <p className={styles.intro}>{content.intro}</p>
 
-        <a href={`mailto:${content.email}`} className={styles.emailLink}>
+        <button type="button" onClick={copyEmail} className={styles.emailLink}>
           {content.email}
-        </a>
+          <span className={styles.copyHint}>{copied ? 'Copied ✓' : 'Copy'}</span>
+        </button>
+        <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
 
         <div className={styles.ctaRow}>
-          <a href={`mailto:${content.email}`} className={`btn3d ${styles.ctaBtn}`}>
+          <a href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className={`btn3d ${styles.ctaBtn}`}>
             <span className="btn3d-shadow" />
             <span className="btn3d-edge" />
-            <span className="btn3d-front">{content.ctaLabel}</span>
+            <span className="btn3d-front">
+              {content.ctaLabel}
+              <span className="sr-only"> (opens Gmail in a new tab)</span>
+            </span>
           </a>
           {hasResume && (
             <a href="/resume.pdf" download className="btn3d btn3d--ghost">

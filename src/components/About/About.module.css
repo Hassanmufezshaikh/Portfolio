@@ -205,8 +205,19 @@
   .leftCol {
     position: static;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     gap: 24px;
+  }
+
+  /* Monogram + education share a row; certificates get their own below */
+  .education {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .certs {
+    flex-basis: 100%;
   }
 
   .leftCol > :first-child {

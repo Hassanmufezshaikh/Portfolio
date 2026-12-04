@@ -1,32 +1,13 @@
 import { ImageResponse } from "next/og";
+import { NEON, loadFonts } from "../src/lib/og";
 
 export const alt = "Hassan Mufez, Full Stack Developer: React, Next.js, FastAPI and AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const NEON = "linear-gradient(90deg, #6EE7F9, #A78BFA, #F472B6)";
-
-/* Load the site's display font for the card. Google Fonts serves TTF when
-   no browser user agent is sent, which is what ImageResponse needs. */
-async function loadFont(weight) {
-  try {
-    const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@${weight}`)
-    ).text();
-    const url = css.match(/src: url\((.+?)\) format/)?.[1];
-    return url ? await (await fetch(url)).arrayBuffer() : null;
-  } catch {
-    return null; // fall back to the default font rather than failing the build
-  }
-}
-
 /* Card shown when the site is shared on LinkedIn, X, WhatsApp, Slack… */
 export default async function OpengraphImage() {
-  const [bold, regular] = await Promise.all([loadFont(800), loadFont(400)]);
-  const fonts = [
-    bold && { name: "Bricolage", data: bold, weight: 800, style: "normal" },
-    regular && { name: "Bricolage", data: regular, weight: 400, style: "normal" },
-  ].filter(Boolean);
+  const fonts = await loadFonts();
 
   return new ImageResponse(
     (

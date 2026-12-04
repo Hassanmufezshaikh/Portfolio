@@ -43,7 +43,7 @@ function ProjectRow({ name, category, year, description, stack = [], image, link
         <div className={styles.imageWrap}>
           <img
             src={image}
-            alt={`Screenshot of ${name}`}
+            alt={image.startsWith("/covers/") ? `${name} cover art` : `Screenshot of ${name}`}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             width="1280"

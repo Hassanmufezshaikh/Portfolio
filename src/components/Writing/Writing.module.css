@@ -15,9 +15,9 @@
 
 .row {
   display: grid;
-  grid-template-columns: 140px 1fr auto;
+  grid-template-columns: 160px 140px 1fr auto;
   gap: 24px;
-  align-items: baseline;
+  align-items: center;
   padding: 24px 0;
   border-bottom: 1px solid var(--color-border);
   transition: padding var(--transition-spring);
@@ -25,6 +25,23 @@
 
 .row:hover {
   padding-left: 12px;
+}
+
+/* Post image: Medium cover, or the generated cover for LinkedIn notes */
+.thumb {
+  display: block;
+  width: 160px;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transition: transform var(--transition-spring), border-color var(--transition-fast);
+}
+
+.row:hover .thumb {
+  transform: scale(1.04);
+  border-color: var(--color-accent);
 }
 
 .date {
@@ -76,5 +93,25 @@
 
   .row:hover {
     padding-left: 0;
+  }
+
+  .thumb {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 769px) {
+  .row {
+    grid-template-columns: 120px 1fr auto;
+  }
+
+  .row .date {
+    display: none;
+  }
+
+  .thumb {
+    width: 120px;
   }
 }
