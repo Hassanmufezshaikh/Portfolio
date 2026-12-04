@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Frontend Engineer",
+  "greeting": "Hey, I'm",
+  "name": "Khan",
+  "subtitle": "An Engineer.",
+  "badge": "Mohammed Khan",
+  "body": "Building fast, accessible web experiences from pixel-perfect UIs to clean, maintainable code.",
+  "photo": {
+    "src": "/images/profile.png",
+    "alt": "Mohammed Khan — Frontend Engineer",
+    "width": 480,
+    "height": 640
+  },
+  "cta": {
+    "primary": { "label": "View Blogs ↓", "target": "#projects" },
+    "secondary": { "label": "Say Hello →", "target": "#contact" }
+  }
+}

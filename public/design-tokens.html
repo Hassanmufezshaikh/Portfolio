@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System Tokens</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@100,200,300,400,500,700,800,900&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <style>
+    :root {
+      --color-bg: #F2F0EB;
+      --color-bg-dark: #0F0F0D;
+      --color-surface: #FFFFFF;
+      --color-text: #111110;
+      --color-muted: #6B6862;
+      --color-border: #E0DED7;
+      --color-decor: #B0ACA4;
+      --color-accent: #1F1FFF;
+
+      --font-display: 'Cabinet Grotesk', sans-serif;
+      --font-body: 'Satoshi', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 20px;
+      --radius-full: 100px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 40px;
+      --space-6: 64px;
+      --space-7: 100px;
+      --space-8: 140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      padding: 64px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .ds-header {
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 40px;
+      margin-bottom: 64px;
+    }
+    .ds-header h1 {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.92;
+    }
+    .ds-header p {
+      font-family: var(--font-body);
+      color: var(--color-muted);
+      font-size: 16px;
+      margin-top: 16px;
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 72px; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* ── Color Grid ── */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .color-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+    .color-swatch {
+      height: 80px;
+      width: 100%;
+    }
+    .color-info {
+      padding: 12px 14px;
+    }
+    .color-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+    }
+    .color-var {
+      font-size: 11px;
+      color: var(--color-muted);
+      font-family: monospace;
+      display: block;
+      margin-top: 2px;
+    }
+    .color-hex {
+      font-size: 11px;
+      color: var(--color-decor);
+      font-family: monospace;
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* ── Typography ── */
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 32px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .type-meta {
+      min-width: 160px;
+      font-size: 11px;
+      color: var(--color-muted);
+      font-family: monospace;
+      line-height: 1.6;
+    }
+    .type-meta span { display: block; }
+
+    .font-families {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .font-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+    .font-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-muted);
+      margin-bottom: 12px;
+    }
+    .font-card-sample {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .font-card-name {
+      font-size: 12px;
+      color: var(--color-muted);
+      margin-top: 8px;
+      font-family: monospace;
+    }
+
+    /* ── Spacing ── */
+    .spacing-rows { display: flex; flex-direction: column; gap: 12px; }
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .spacing-label {
+      min-width: 100px;
+      font-size: 12px;
+      font-family: monospace;
+      color: var(--color-muted);
+    }
+    .spacing-bar-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .spacing-bar {
+      background: var(--color-accent);
+      height: 16px;
+      border-radius: 2px;
+      opacity: 0.8;
+    }
+    .spacing-value {
+      font-size: 12px;
+      color: var(--color-muted);
+      font-family: monospace;
+      min-width: 40px;
+    }
+
+    /* ── Border Radius ── */
+    .radius-grid {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .radius-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .radius-box {
+      width: 80px;
+      height: 80px;
+      background: var(--color-accent);
+      opacity: 0.15;
+      border: 2px solid var(--color-accent);
+    }
+    .radius-label {
+      font-size: 12px;
+      font-family: monospace;
+      color: var(--color-muted);
+      text-align: center;
+    }
+    .radius-label span { display: block; color: var(--color-text); font-weight: 600; }
+
+    /* ── Shadows / Elevation ── */
+    .shadow-grid {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .shadow-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 200px;
+    }
+    .shadow-name {
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+    .shadow-value {
+      font-size: 11px;
+      color: var(--color-muted);
+      font-family: monospace;
+    }
+
+    /* ── Animation ── */
+    .anim-grid { display: flex; flex-direction: column; gap: 16px; }
+    .anim-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 20px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+    .anim-name {
+      min-width: 180px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+    .anim-value {
+      font-size: 12px;
+      color: var(--color-muted);
+      font-family: monospace;
+    }
+
+    /* ── Component Preview ── */
+    .component-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .btn-primary {
+      background: var(--color-text);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-text);
+      border: 1.5px solid var(--color-border);
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-accent {
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .tag {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Breakpoints ── */
+    .breakpoint-grid { display: flex; flex-direction: column; gap: 12px; }
+    .bp-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 20px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+    .bp-name { font-weight: 700; font-family: var(--font-display); font-size: 14px; min-width: 100px; }
+    .bp-range { font-family: monospace; font-size: 12px; color: var(--color-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="ds-header">
+    <h1>Design System</h1>
+    <p>Portfolio — Product Designer · All tokens, typography, spacing, and components</p>
+  </div>
+
+  <!-- ── COLORS ── -->
+  <div class="section">
+    <div class="section-title">Colors</div>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F2F0EB;"></div>
+        <div class="color-info">
+          <span class="color-name">Background</span>
+          <span class="color-var">--color-bg</span>
+          <span class="color-hex">#F2F0EB</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0F0F0D;"></div>
+        <div class="color-info">
+          <span class="color-name">Background Dark</span>
+          <span class="color-var">--color-bg-dark</span>
+          <span class="color-hex">#0F0F0D</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FFFFFF; border-bottom:1px solid #E0DED7;"></div>
+        <div class="color-info">
+          <span class="color-name">Surface</span>
+          <span class="color-var">--color-surface</span>
+          <span class="color-hex">#FFFFFF</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#111110;"></div>
+        <div class="color-info">
+          <span class="color-name">Text</span>
+          <span class="color-var">--color-text</span>
+          <span class="color-hex">#111110</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#6B6862;"></div>
+        <div class="color-info">
+          <span class="color-name">Muted</span>
+          <span class="color-var">--color-muted</span>
+          <span class="color-hex">#6B6862</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#E0DED7;"></div>
+        <div class="color-info">
+          <span class="color-name">Border</span>
+          <span class="color-var">--color-border</span>
+          <span class="color-hex">#E0DED7</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#B0ACA4;"></div>
+        <div class="color-info">
+          <span class="color-name">Decorative</span>
+          <span class="color-var">--color-decor</span>
+          <span class="color-hex">#B0ACA4</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1F1FFF;"></div>
+        <div class="color-info">
+          <span class="color-name">Accent</span>
+          <span class="color-var">--color-accent</span>
+          <span class="color-hex">#1F1FFF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TYPOGRAPHY ── -->
+  <div class="section">
+    <div class="section-title">Typography — Font Families</div>
+    <div class="font-families">
+      <div class="font-card">
+        <div class="font-card-label">Display</div>
+        <div class="font-card-sample" style="font-family:'Cabinet Grotesk',sans-serif; font-weight:800;">Cabinet Grotesk</div>
+        <div class="font-card-name">--font-display · Weights: 100–900</div>
+      </div>
+      <div class="font-card">
+        <div class="font-card-label">Body</div>
+        <div class="font-card-sample" style="font-family:'Satoshi',sans-serif; font-weight:400;">Satoshi</div>
+        <div class="font-card-name">--font-body · Weights: 300, 400, 500, 700</div>
+      </div>
+      <div class="font-card">
+        <div class="font-card-label">Serif Accent</div>
+        <div class="font-card-sample" style="font-family:'Instrument Serif',serif; font-style:italic;">Instrument Serif</div>
+        <div class="font-card-name">--font-serif · Regular & Italic</div>
+      </div>
+    </div>
+
+    <div class="section-title">Typography — Type Scale</div>
+    <div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-3xl</span>
+          <span>clamp(4.5rem, 12vw, 11rem)</span>
+          <span>Display · Weight 900</span>
+        </div>
+        <div style="font-family:'Cabinet Grotesk',sans-serif; font-size:clamp(3rem,6vw,7rem); font-weight:900; letter-spacing:-0.03em; line-height:0.92;">Headline</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-2xl</span>
+          <span>clamp(3rem, 7vw, 6rem)</span>
+          <span>Hero text · Weight 800</span>
+        </div>
+        <div style="font-family:'Cabinet Grotesk',sans-serif; font-size:clamp(2rem,4vw,4rem); font-weight:800; letter-spacing:-0.03em; line-height:0.92;">Large Hero</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-xl</span>
+          <span>clamp(2rem, 4vw, 3rem)</span>
+          <span>Section heading</span>
+        </div>
+        <div style="font-family:'Cabinet Grotesk',sans-serif; font-size:clamp(1.5rem,3vw,2.5rem); font-weight:700; letter-spacing:-0.02em;">Section Heading</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-lg</span>
+          <span>clamp(1.4rem, 2.5vw, 1.75rem)</span>
+          <span>Large body text</span>
+        </div>
+        <div style="font-family:'Satoshi',sans-serif; font-size:1.5rem; font-weight:400; line-height:1.4;">Large body / subheading text</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-md</span>
+          <span>clamp(1.1rem, 2vw, 1.3rem)</span>
+          <span>Medium — subtitles</span>
+        </div>
+        <div style="font-family:'Satoshi',sans-serif; font-size:1.2rem; font-weight:400; line-height:1.6;">Medium body text, subtitles and callouts</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-base</span>
+          <span>clamp(0.95rem, 1.5vw, 1.05rem)</span>
+          <span>Body default · lh 1.72</span>
+        </div>
+        <div style="font-family:'Satoshi',sans-serif; font-size:1rem; font-weight:400; line-height:1.72;">Base body text — used for paragraphs, descriptions, and general reading content.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-sm</span>
+          <span>clamp(0.8rem, 1.2vw, 0.875rem)</span>
+          <span>Small · buttons, nav</span>
+        </div>
+        <div style="font-family:'Satoshi',sans-serif; font-size:0.875rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase;">BUTTON TEXT / NAVIGATION</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--text-xs</span>
+          <span>clamp(0.65rem, 1vw, 0.72rem)</span>
+          <span>Labels, metadata</span>
+        </div>
+        <div style="font-family:'Satoshi',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#6B6862;">META LABEL / TAG TEXT</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span>--font-serif italic</span>
+          <span>Pull quotes, accents</span>
+        </div>
+        <div style="font-family:'Instrument Serif',serif; font-size:1.8rem; font-style:italic; line-height:1.4;">"Crafting products that feel as good as they look."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SPACING ── -->
+  <div class="section">
+    <div class="section-title">Spacing Scale</div>
+    <div class="spacing-rows">
+      <div class="spacing-row">
+        <div class="spacing-label">--space-1</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:4px;"></div>
+          <span class="spacing-value">4px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-2</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:8px;"></div>
+          <span class="spacing-value">8px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-3</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:16px;"></div>
+          <span class="spacing-value">16px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-4</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:24px;"></div>
+          <span class="spacing-value">24px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-5</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:40px;"></div>
+          <span class="spacing-value">40px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-6</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:64px;"></div>
+          <span class="spacing-value">64px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-7</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:100px;"></div>
+          <span class="spacing-value">100px</span>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-label">--space-8</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:140px;"></div>
+          <span class="spacing-value">140px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BORDER RADIUS ── -->
+  <div class="section">
+    <div class="section-title">Border Radius</div>
+    <div class="radius-grid">
+      <div class="radius-card">
+        <div class="radius-box" style="border-radius:4px;"></div>
+        <div class="radius-label"><span>--radius-sm</span>4px</div>
+      </div>
+      <div class="radius-card">
+        <div class="radius-box" style="border-radius:8px;"></div>
+        <div class="radius-label"><span>--radius-md</span>8px</div>
+      </div>
+      <div class="radius-card">
+        <div class="radius-box" style="border-radius:20px;"></div>
+        <div class="radius-label"><span>--radius-lg</span>20px</div>
+      </div>
+      <div class="radius-card">
+        <div class="radius-box" style="border-radius:100px;"></div>
+        <div class="radius-label"><span>--radius-full</span>100px · Pill</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SHADOWS ── -->
+  <div class="section">
+    <div class="section-title">Shadows & Effects</div>
+    <div class="shadow-grid">
+      <div class="shadow-card" style="box-shadow: 0 4px 20px rgba(31,31,255,0.3);">
+        <div class="shadow-name">Accent Glow</div>
+        <div class="shadow-value">0 4px 20px rgba(31, 31, 255, 0.3)</div>
+      </div>
+      <div class="shadow-card" style="backdrop-filter:blur(12px); background:rgba(242,240,235,0.85); border:1px solid var(--color-border);">
+        <div class="shadow-name">Glass / Blur</div>
+        <div class="shadow-value">backdrop-filter: blur(12px)<br>Used on scrolled navbar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TRANSITIONS ── -->
+  <div class="section">
+    <div class="section-title">Transitions</div>
+    <div class="anim-grid">
+      <div class="anim-row">
+        <div class="anim-name">Fast</div>
+        <div class="anim-value">--transition-fast · 0.2s ease</div>
+      </div>
+      <div class="anim-row">
+        <div class="anim-name">Base</div>
+        <div class="anim-value">--transition-base · 0.35s ease</div>
+      </div>
+      <div class="anim-row">
+        <div class="anim-name">Slow (Expressive)</div>
+        <div class="anim-value">--transition-slow · 0.6s cubic-bezier(0.16, 1, 0.3, 1)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMPONENTS ── -->
+  <div class="section">
+    <div class="section-title">Component Tokens — Buttons & Tags</div>
+    <div class="component-grid">
+      <button class="btn-primary">Primary Button</button>
+      <button class="btn-outline">Outline Button</button>
+      <button class="btn-accent">Accent Button</button>
+      <span class="tag">Product Design</span>
+      <span class="tag">UX Research</span>
+      <span class="tag">Motion</span>
+    </div>
+  </div>
+
+  <!-- ── BREAKPOINTS ── -->
+  <div class="section">
+    <div class="section-title">Responsive Breakpoints</div>
+    <div class="breakpoint-grid">
+      <div class="bp-row">
+        <div class="bp-name">Mobile</div>
+        <div class="bp-range">max-width: 768px</div>
+      </div>
+      <div class="bp-row">
+        <div class="bp-name">Tablet</div>
+        <div class="bp-range">769px – 1023px</div>
+      </div>
+      <div class="bp-row">
+        <div class="bp-name">Desktop</div>
+        <div class="bp-range">min-width: 1024px</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* About Section */
+
+.about {
+  padding: var(--space-8) 5vw;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 3fr 8fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Left column */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.decorNumber {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(6rem, 10vw, 9rem);
+  color: var(--color-decor);      /* WCAG 3:1 on bg — decorative large text */
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.smallPhoto {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.smallPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Right column */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.pullQuote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  line-height: 1.4;
+  margin-bottom: 32px;
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-base);
+  color: var(--color-muted);
+  line-height: 1.72;
+}
+
+/* Skills */
+.skillsSection {
+  margin-top: 40px;
+}
+
+.skillsLabel {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.skillsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skillChip {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.skillChip:hover {
+  border-color: var(--color-accent);
+  background: rgba(31, 31, 255, 0.06);
+}
+
+/* Currently at */
+.currentlyAt {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.currentlyAt strong {
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about {
+    padding: var(--space-7) 5vw;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .decorNumber {
+    font-size: clamp(4rem, 8vw, 6rem);
+  }
+
+  .smallPhoto {
+    width: 140px;
+    height: 140px;
+  }
+}

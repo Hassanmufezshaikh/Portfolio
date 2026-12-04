@@ -1,0 +1,336 @@
+{
+  "global": {
+    "color": {
+      "bg": {
+        "value": "#F2F0EB",
+        "type": "color",
+        "description": "Primary background — off-white/beige"
+      },
+      "bg-dark": {
+        "value": "#0F0F0D",
+        "type": "color",
+        "description": "Dark background — charcoal black"
+      },
+      "surface": {
+        "value": "#FFFFFF",
+        "type": "color",
+        "description": "Card and surface background"
+      },
+      "text": {
+        "value": "#111110",
+        "type": "color",
+        "description": "Primary text — near black"
+      },
+      "muted": {
+        "value": "#6B6862",
+        "type": "color",
+        "description": "Secondary / muted text. WCAG AA 4.8:1 on light bg"
+      },
+      "border": {
+        "value": "#E0DED7",
+        "type": "color",
+        "description": "Borders and dividers"
+      },
+      "decor": {
+        "value": "#B0ACA4",
+        "type": "color",
+        "description": "Decorative text and low-contrast elements"
+      },
+      "accent": {
+        "value": "#1F1FFF",
+        "type": "color",
+        "description": "Cobalt blue — primary interactive / CTA color"
+      },
+      "accent-hover-shadow": {
+        "value": "rgba(31, 31, 255, 0.3)",
+        "type": "color",
+        "description": "Accent glow for hover state shadows"
+      },
+      "accent-subtle": {
+        "value": "rgba(31, 31, 255, 0.06)",
+        "type": "color",
+        "description": "Accent background on light mode hover"
+      },
+      "accent-subtle-dark": {
+        "value": "rgba(31, 31, 255, 0.08)",
+        "type": "color",
+        "description": "Accent background on dark mode hover"
+      },
+      "white": {
+        "value": "#FFFFFF",
+        "type": "color"
+      },
+      "white-70": {
+        "value": "rgba(255, 255, 255, 0.7)",
+        "type": "color",
+        "description": "White at 70% — secondary text on dark bg"
+      },
+      "white-60": {
+        "value": "rgba(255, 255, 255, 0.6)",
+        "type": "color",
+        "description": "White at 60% — muted text on dark bg"
+      },
+      "white-45": {
+        "value": "rgba(255, 255, 255, 0.45)",
+        "type": "color",
+        "description": "White at 45% — placeholder / hints on dark bg"
+      },
+      "white-30": {
+        "value": "rgba(255, 255, 255, 0.3)",
+        "type": "color"
+      },
+      "white-10": {
+        "value": "rgba(255, 255, 255, 0.1)",
+        "type": "color"
+      },
+      "white-06": {
+        "value": "rgba(255, 255, 255, 0.06)",
+        "type": "color",
+        "description": "Subtle white overlay on dark bg"
+      },
+      "navbar-scrolled-bg": {
+        "value": "rgba(242, 240, 235, 0.85)",
+        "type": "color",
+        "description": "Navbar background when scrolled — light mode glass"
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "display": {
+          "value": "Cabinet Grotesk",
+          "type": "fontFamilies",
+          "description": "Bold, geometric display font — headings and titles"
+        },
+        "body": {
+          "value": "Satoshi",
+          "type": "fontFamilies",
+          "description": "Modern body font — all UI text"
+        },
+        "serif": {
+          "value": "Instrument Serif",
+          "type": "fontFamilies",
+          "description": "Elegant serif — pull quotes and accents"
+        }
+      },
+      "fontWeight": {
+        "light": { "value": "300", "type": "fontWeights" },
+        "regular": { "value": "400", "type": "fontWeights" },
+        "medium": { "value": "500", "type": "fontWeights" },
+        "semibold": { "value": "600", "type": "fontWeights" },
+        "bold": { "value": "700", "type": "fontWeights" },
+        "extrabold": { "value": "800", "type": "fontWeights" },
+        "black": { "value": "900", "type": "fontWeights" }
+      },
+      "fontSize": {
+        "xs": {
+          "value": "11",
+          "type": "fontSizes",
+          "description": "Labels, metadata — clamp(0.65rem, 1vw, 0.72rem)"
+        },
+        "sm": {
+          "value": "14",
+          "type": "fontSizes",
+          "description": "Button text, nav — clamp(0.8rem, 1.2vw, 0.875rem)"
+        },
+        "base": {
+          "value": "16",
+          "type": "fontSizes",
+          "description": "Body text — clamp(0.95rem, 1.5vw, 1.05rem)"
+        },
+        "md": {
+          "value": "20",
+          "type": "fontSizes",
+          "description": "Subheadings — clamp(1.1rem, 2vw, 1.3rem)"
+        },
+        "lg": {
+          "value": "28",
+          "type": "fontSizes",
+          "description": "Large text — clamp(1.4rem, 2.5vw, 1.75rem)"
+        },
+        "xl": {
+          "value": "48",
+          "type": "fontSizes",
+          "description": "Headlines — clamp(2rem, 4vw, 3rem)"
+        },
+        "2xl": {
+          "value": "96",
+          "type": "fontSizes",
+          "description": "Hero text — clamp(3rem, 7vw, 6rem)"
+        },
+        "3xl": {
+          "value": "176",
+          "type": "fontSizes",
+          "description": "Display — clamp(4.5rem, 12vw, 11rem)"
+        }
+      },
+      "lineHeight": {
+        "tight": { "value": "92%", "type": "lineHeights", "description": "Hero headlines" },
+        "snug": { "value": "110%", "type": "lineHeights", "description": "Subtitles" },
+        "normal": { "value": "140%", "type": "lineHeights", "description": "Pull quotes" },
+        "relaxed": { "value": "160%", "type": "lineHeights", "description": "Descriptions" },
+        "loose": { "value": "172%", "type": "lineHeights", "description": "Body paragraphs" }
+      },
+      "letterSpacing": {
+        "tighter": { "value": "-0.03em", "type": "letterSpacing", "description": "Large display headings" },
+        "tight": { "value": "-0.02em", "type": "letterSpacing", "description": "Card titles, mobile headings" },
+        "normal": { "value": "0", "type": "letterSpacing" },
+        "wide": { "value": "0.06em", "type": "letterSpacing", "description": "Resume button, small text" },
+        "wider": { "value": "0.08em", "type": "letterSpacing", "description": "Navigation, buttons, tags" },
+        "widest": { "value": "0.14em", "type": "letterSpacing", "description": "Footer labels, uppercase meta" }
+      }
+    },
+    "spacing": {
+      "1": { "value": "4", "type": "spacing", "description": "Minimal" },
+      "2": { "value": "8", "type": "spacing", "description": "Small gaps" },
+      "3": { "value": "16", "type": "spacing", "description": "Standard" },
+      "4": { "value": "24", "type": "spacing", "description": "Comfortable" },
+      "5": { "value": "40", "type": "spacing", "description": "Section spacing" },
+      "6": { "value": "64", "type": "spacing", "description": "Large section" },
+      "7": { "value": "100", "type": "spacing", "description": "Extra large" },
+      "8": { "value": "140", "type": "spacing", "description": "Hero / massive" }
+    },
+    "borderRadius": {
+      "sm": { "value": "4", "type": "borderRadius", "description": "Subtle — buttons, cards" },
+      "md": { "value": "8", "type": "borderRadius", "description": "Standard" },
+      "lg": { "value": "20", "type": "borderRadius", "description": "Photo containers" },
+      "full": { "value": "100", "type": "borderRadius", "description": "Pill — buttons, badges" }
+    },
+    "boxShadow": {
+      "accent-glow": {
+        "value": {
+          "x": "0",
+          "y": "4",
+          "blur": "20",
+          "spread": "0",
+          "color": "rgba(31, 31, 255, 0.3)",
+          "type": "dropShadow"
+        },
+        "type": "boxShadow",
+        "description": "Primary button hover — cobalt glow"
+      }
+    },
+    "transition": {
+      "fast": {
+        "value": "0.2s ease",
+        "type": "other",
+        "description": "Quick hover states"
+      },
+      "base": {
+        "value": "0.35s ease",
+        "type": "other",
+        "description": "Standard transitions — navbar, links"
+      },
+      "slow": {
+        "value": "0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "type": "other",
+        "description": "Expressive / enter animations"
+      }
+    },
+    "breakpoint": {
+      "mobile": { "value": "768", "type": "other", "description": "max-width: 768px" },
+      "tablet": { "value": "1023", "type": "other", "description": "769px – 1023px" },
+      "desktop": { "value": "1024", "type": "other", "description": "min-width: 1024px" }
+    }
+  },
+  "typography-styles": {
+    "display-3xl": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.display}",
+        "fontWeight": "{global.typography.fontWeight.black}",
+        "fontSize": "{global.typography.fontSize.3xl}",
+        "lineHeight": "{global.typography.lineHeight.tight}",
+        "letterSpacing": "{global.typography.letterSpacing.tighter}"
+      },
+      "type": "typography",
+      "description": "Massive display — hero numbers, large headings"
+    },
+    "display-2xl": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.display}",
+        "fontWeight": "{global.typography.fontWeight.extrabold}",
+        "fontSize": "{global.typography.fontSize.2xl}",
+        "lineHeight": "{global.typography.lineHeight.tight}",
+        "letterSpacing": "{global.typography.letterSpacing.tighter}"
+      },
+      "type": "typography",
+      "description": "Large hero text"
+    },
+    "heading-xl": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.display}",
+        "fontWeight": "{global.typography.fontWeight.bold}",
+        "fontSize": "{global.typography.fontSize.xl}",
+        "lineHeight": "{global.typography.lineHeight.tight}",
+        "letterSpacing": "{global.typography.letterSpacing.tight}"
+      },
+      "type": "typography",
+      "description": "Section headings"
+    },
+    "heading-lg": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.display}",
+        "fontWeight": "{global.typography.fontWeight.bold}",
+        "fontSize": "{global.typography.fontSize.lg}",
+        "lineHeight": "{global.typography.lineHeight.snug}",
+        "letterSpacing": "{global.typography.letterSpacing.tight}"
+      },
+      "type": "typography",
+      "description": "Card titles, project names"
+    },
+    "body-lg": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.body}",
+        "fontWeight": "{global.typography.fontWeight.regular}",
+        "fontSize": "{global.typography.fontSize.md}",
+        "lineHeight": "{global.typography.lineHeight.normal}",
+        "letterSpacing": "{global.typography.letterSpacing.normal}"
+      },
+      "type": "typography",
+      "description": "Large body / pull quotes"
+    },
+    "body-base": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.body}",
+        "fontWeight": "{global.typography.fontWeight.regular}",
+        "fontSize": "{global.typography.fontSize.base}",
+        "lineHeight": "{global.typography.lineHeight.loose}",
+        "letterSpacing": "{global.typography.letterSpacing.normal}"
+      },
+      "type": "typography",
+      "description": "Default body text"
+    },
+    "label": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.body}",
+        "fontWeight": "{global.typography.fontWeight.bold}",
+        "fontSize": "{global.typography.fontSize.xs}",
+        "lineHeight": "{global.typography.lineHeight.normal}",
+        "letterSpacing": "{global.typography.letterSpacing.widest}"
+      },
+      "type": "typography",
+      "description": "Uppercase labels, tags, meta text"
+    },
+    "button": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.body}",
+        "fontWeight": "{global.typography.fontWeight.bold}",
+        "fontSize": "{global.typography.fontSize.sm}",
+        "lineHeight": "{global.typography.lineHeight.normal}",
+        "letterSpacing": "{global.typography.letterSpacing.wider}"
+      },
+      "type": "typography",
+      "description": "Button and navigation text"
+    },
+    "serif-quote": {
+      "value": {
+        "fontFamily": "{global.typography.fontFamily.serif}",
+        "fontWeight": "{global.typography.fontWeight.regular}",
+        "fontSize": "{global.typography.fontSize.lg}",
+        "lineHeight": "{global.typography.lineHeight.normal}",
+        "letterSpacing": "{global.typography.letterSpacing.normal}"
+      },
+      "type": "typography",
+      "description": "Italic serif — pull quotes, email links, accents"
+    }
+  }
+}

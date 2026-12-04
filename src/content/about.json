@@ -1,0 +1,16 @@
+{
+  "sectionTitle": "About Me",
+  "photo": {
+    "src": "/images/profile-sm.png",
+    "alt": "Mohammed Khan — Portrait",
+    "width": 300,
+    "height": 300
+  },
+  "pullQuote": "Good code is the one users never have to think about — it just works.",
+  "bio": [
+    "A curious frontend engineer who loves building products, solving real-world problems, and turning complex challenges into elegant solutions.",
+    "I care about writing clean, maintainable code and bridging the gap between design and engineering — because great user experiences live in the details."
+  ],
+  "skillsLabel": "Tools & Skills",
+  "skills": ["React", "JavaScript", "TypeScript", "HTML & CSS", "Next.js", "TailwindCSS", "CMS"]
+}
