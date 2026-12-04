@@ -54,9 +54,23 @@ function Experience() {
             </div>
 
             <div className={styles.body}>
-              <h3 className={styles.role}>{job.role}</h3>
-              <p className={styles.company}>{job.company}</p>
-              {job.team && <p className={styles.team}>{job.team}</p>}
+              <div className={styles.header}>
+                {job.logo && (
+                  <img
+                    src={job.logo}
+                    alt={`${job.company} logo`}
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    className={styles.logo}
+                  />
+                )}
+                <div>
+                  <h3 className={styles.role}>{job.role}</h3>
+                  <p className={styles.company}>{job.company}</p>
+                  {job.team && <p className={styles.team}>{job.team}</p>}
+                </div>
+              </div>
               <ul className={styles.points}>
                 {job.points.map((point) => (
                   <li key={point}>{point}</li>

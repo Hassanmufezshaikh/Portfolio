@@ -12,7 +12,7 @@ export default async function HomePage() {
 
   const latestPosts = (await getAllPosts())
     .slice(0, 3)
-    .map(({ slug, title, date, source }) => ({ slug, title, date, source }));
+    .map(({ slug, title, date, source, cover }) => ({ slug, title, date, source, cover }));
 
   return <HomeClient hasResume={hasResume} latestPosts={latestPosts} />;
 }

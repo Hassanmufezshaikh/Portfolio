@@ -139,6 +139,29 @@
   object-fit: cover;
 }
 
+/* Alternate the image side row by row on wide screens */
+@media (min-width: 901px) {
+  .featured:nth-child(even) {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .featured:nth-child(even) .imageWrap {
+    order: -1;
+    transform: rotate(0.6deg);
+  }
+
+  .featured:nth-child(even):hover .imageWrap {
+    transform: rotate(0deg) translateY(-6px);
+  }
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .featured:nth-child(even) .imageWrap,
+  .featured:nth-child(even):hover .imageWrap {
+    transform: none;
+  }
+}
+
 @media (max-width: 900px) {
   .featured {
     grid-template-columns: 1fr;

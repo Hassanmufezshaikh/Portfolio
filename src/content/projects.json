@@ -32,7 +32,7 @@
         "Gemini",
         "MCP"
       ],
-      "image": "/images/projects/ai-agents.jpg",
+      "image": "/images/projects/ai-agents.webp",
       "links": [
         {
           "label": "GitHub",
@@ -51,6 +51,7 @@
         "Gemini",
         "Colab"
       ],
+      "image": "/images/projects/rag-pipeline.webp",
       "links": [
         {
           "label": "GitHub",
@@ -69,6 +70,7 @@
         "TypeScript",
         "AWS"
       ],
+      "image": "/images/projects/enterprise-lms.webp",
       "links": []
     },
     {
@@ -81,6 +83,7 @@
         "Tailwind CSS",
         "Vite"
       ],
+      "image": "/covers/projects/bank-modern-app",
       "links": [
         {
           "label": "GitHub",
@@ -97,6 +100,7 @@
         "React",
         "CSS"
       ],
+      "image": "/covers/projects/gpt-3-website",
       "links": [
         {
           "label": "GitHub",

@@ -11,3 +11,10 @@ export const SAME_AS = [
   "https://www.linkedin.com/in/hassanmufezshaikh/",
   "https://x.com/MufezA",
 ];
+
+/* "Email me" opens Gmail's compose window instead of mailto:, which does
+   nothing on computers without a desktop mail app. */
+export const EMAIL_SUBJECT = "Hello Hassan";
+export const GMAIL_COMPOSE_URL =
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}` +
+  `&su=${encodeURIComponent(EMAIL_SUBJECT)}`;

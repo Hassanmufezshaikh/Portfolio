@@ -1,0 +1,246 @@
+/* How it works: React Flow architecture diagram */
+
+.architecture {
+  padding: var(--space-8) 5vw;
+}
+
+.intro {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+  max-width: 40ch;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* The canvas reserves its height up front so the page doesn't jump
+   while the diagram loads on the client. */
+.canvas {
+  position: relative;
+  height: 520px;
+  border-radius: var(--radius-md, 16px);
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(circle at 20% 0%, var(--color-accent-soft), transparent 55%),
+    color-mix(in srgb, var(--color-surface) 55%, transparent);
+  overflow: hidden;
+}
+
+.canvasMobile {
+  height: 700px;
+}
+
+.canvas :global(.react-flow__pane) {
+  cursor: default;
+}
+
+.canvas :global(.react-flow) {
+  /* React Flow defaults to a near-black panel in dark mode; let ours show */
+  --xy-background-color: transparent;
+}
+
+.canvas :global(.react-flow__node) {
+  /* React Flow turns pointer events off on read-only nodes; the steps are buttons. */
+  pointer-events: all !important;
+}
+
+.canvas :global(.react-flow__background) {
+  opacity: 0.45;
+}
+
+/* Nodes */
+.handle {
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  min-width: 0;
+  height: 1px;
+  min-height: 0;
+  border: 0;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 200px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-elevation-medium);
+  transition:
+    transform 0.45s var(--ease-spring),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-base),
+    opacity var(--transition-base);
+}
+
+.node:hover,
+.nodeActive {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-elevation-medium), 0 0 28px var(--color-accent-glow);
+}
+
+.nodeCompact {
+  width: 128px;
+  padding: 10px 12px;
+}
+
+/* No room for the badge on phones */
+.nodeCompact .badge {
+  display: none;
+}
+
+.nodeCompact .title {
+  font-size: 14px;
+}
+
+.nodeDim {
+  opacity: 0.4;
+}
+
+.badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.nodeActive .badge {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.nodeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.role {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+/* Edges */
+.edge {
+  stroke: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  animation: dash 1.2s linear infinite;
+  transition: stroke var(--transition-base), opacity var(--transition-base);
+}
+
+.edgeLoop {
+  stroke-dasharray: 2 8;
+  stroke: var(--color-border);
+}
+
+.edgeActive {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.edgeDim {
+  opacity: 0.25;
+}
+
+.packet {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge { animation: none; }
+}
+
+/* Explanation panel */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 190px;
+  padding: 24px 28px;
+  border-radius: var(--radius-md, 16px);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+.panelEyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.panelBody {
+  color: var(--color-muted);
+  line-height: 1.6;
+  max-width: 75ch;
+}
+
+.panelFact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.panelFactLabel {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.hint {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+

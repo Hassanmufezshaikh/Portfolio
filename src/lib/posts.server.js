@@ -7,7 +7,7 @@ const notesDir = path.join(process.cwd(), "src/content/notes");
 
 /* Notes are Hassan's LinkedIn / X posts, saved as markdown with frontmatter:
    title, date, source (linkedin | x), sourceUrl, tags, cover (optional). */
-function getNotes() {
+export function getNotes() {
   if (!fs.existsSync(notesDir)) return [];
   return fs
     .readdirSync(notesDir)
@@ -20,13 +20,15 @@ function getNotes() {
         .replace(/[#*_`>[\]()!]/g, "")
         .replace(/\s+/g, " ")
         .trim();
+      const slug = a.slug ?? slugify(file.replace(/\.md$/, ""));
       return {
-        slug: a.slug ?? slugify(file.replace(/\.md$/, "")),
+        slug,
         title: a.title,
         date: new Date(a.date).toISOString(),
         source: a.source,
         sourceUrl: a.sourceUrl,
-        cover: a.cover ?? null,
+        // A note's own image wins; otherwise use its generated cover (app/covers/notes).
+        cover: a.cover ?? `/covers/notes/${slug}`,
         tags: a.tags ?? [],
         excerpt: a.excerpt ?? (plain.length > 180 ? `${plain.slice(0, 180).replace(/\s+\S*$/, "")}…` : plain),
         readingTime: Math.max(1, Math.round(words / 220)),

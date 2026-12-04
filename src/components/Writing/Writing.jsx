@@ -20,6 +20,11 @@ function Writing({ posts = [] }) {
         {posts.map((post) => (
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className={styles.row}>
+              {post.cover ? (
+                <img src={post.cover} alt="" width="160" height="96" loading="lazy" className={styles.thumb} />
+              ) : (
+                <span className={styles.thumb} aria-hidden="true" />
+              )}
               <time className={styles.date} dateTime={post.date}>{fmt(post.date)}</time>
               <span className={styles.title}>{post.title}</span>
               <span className={styles.source}>

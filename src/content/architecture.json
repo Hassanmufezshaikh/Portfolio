@@ -1,0 +1,202 @@
+{
+  "sectionTitle": "How it works",
+  "intro": "One request, end to end: from a click in the browser to an AI-generated answer.",
+  "hint": "Click or tab through the steps to follow a request through the system.",
+  "defaultPanel": {
+    "title": "A request's journey",
+    "body": "The React app sends a request to a FastAPI backend. An agent works out what the user needs, then pulls documents (RAG), calls tools or asks Gemini. Every answer passes checks before it streams back to the screen."
+  },
+  "nodes": [
+    {
+      "id": "client",
+      "badge": "UI",
+      "role": "Client",
+      "title": "React UI",
+      "what": "The user asks a question or clicks an action. React updates the screen right away and sends a typed request.",
+      "fact": "Shipped a React LMS to 10,000+ tablets and a component library reused across Infosys products."
+    },
+    {
+      "id": "api",
+      "badge": "HTTP",
+      "role": "API call",
+      "title": "REST / fetch",
+      "what": "The request travels over HTTPS with an auth token, a timeout and retries, so a flaky network doesn't break the UI."
+    },
+    {
+      "id": "backend",
+      "badge": "API",
+      "role": "Backend",
+      "title": "FastAPI",
+      "what": "Async handlers receive the call and Pydantic validates the payload before any work starts. Bad input is rejected with a clear error.",
+      "fact": "Async REST APIs with FastAPI and Pydantic. Integrated 40+ APIs and cut fetch failures by 60%."
+    },
+    {
+      "id": "agent",
+      "badge": "ADK",
+      "role": "Orchestrator",
+      "title": "Agent triage",
+      "what": "A Google ADK agent classifies the request and routes it: look something up, call a tool, or reason with the model. Often several at once."
+    },
+    {
+      "id": "rag",
+      "badge": "RAG",
+      "role": "Retrieve",
+      "title": "Vector search",
+      "what": "Relevant passages are fetched from the user's own documents, so the answer is grounded in real data instead of guesses."
+    },
+    {
+      "id": "tools",
+      "badge": "MCP",
+      "role": "Act",
+      "title": "Tools & APIs",
+      "what": "The agent calls tools over MCP: databases, internal APIs and third-party services, to fetch live data or take an action."
+    },
+    {
+      "id": "llm",
+      "badge": "LLM",
+      "role": "Reason",
+      "title": "Gemini",
+      "what": "Gemini combines the question, retrieved context and tool results, then drafts the answer.",
+      "fact": "Six multi-agent apps with Google ADK and Gemini, and LLM features in production at Infosys."
+    },
+    {
+      "id": "checks",
+      "badge": "✓",
+      "role": "Verify",
+      "title": "Checks & guardrails",
+      "what": "The draft is checked against a schema, for safety and for grounding in the sources. If a check fails, the agent retries or falls back."
+    },
+    {
+      "id": "response",
+      "badge": "AI",
+      "role": "Respond",
+      "title": "AI response",
+      "what": "The verified answer streams back token by token, and React renders it as it arrives."
+    }
+  ],
+  "edges": [
+    {
+      "source": "client",
+      "target": "api"
+    },
+    {
+      "source": "api",
+      "target": "backend"
+    },
+    {
+      "source": "backend",
+      "target": "agent"
+    },
+    {
+      "source": "agent",
+      "target": "rag"
+    },
+    {
+      "source": "agent",
+      "target": "tools"
+    },
+    {
+      "source": "agent",
+      "target": "llm"
+    },
+    {
+      "source": "rag",
+      "target": "checks"
+    },
+    {
+      "source": "tools",
+      "target": "checks"
+    },
+    {
+      "source": "llm",
+      "target": "checks"
+    },
+    {
+      "source": "checks",
+      "target": "response"
+    },
+    {
+      "source": "response",
+      "target": "client",
+      "loop": true
+    }
+  ],
+  "layouts": {
+    "desktop": {
+      "client": [
+        0,
+        140
+      ],
+      "api": [
+        250,
+        140
+      ],
+      "backend": [
+        500,
+        140
+      ],
+      "agent": [
+        750,
+        140
+      ],
+      "rag": [
+        1010,
+        0
+      ],
+      "tools": [
+        1010,
+        140
+      ],
+      "llm": [
+        1010,
+        280
+      ],
+      "checks": [
+        1270,
+        140
+      ],
+      "response": [
+        1520,
+        140
+      ]
+    },
+    "mobile": {
+      "client": [
+        140,
+        0
+      ],
+      "api": [
+        140,
+        115
+      ],
+      "backend": [
+        140,
+        230
+      ],
+      "agent": [
+        140,
+        345
+      ],
+      "rag": [
+        0,
+        480
+      ],
+      "tools": [
+        140,
+        480
+      ],
+      "llm": [
+        280,
+        480
+      ],
+      "checks": [
+        140,
+        615
+      ],
+      "response": [
+        140,
+        730
+      ]
+    }
+  }
+}
