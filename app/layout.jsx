@@ -10,7 +10,8 @@ import {
   SAME_AS,
 } from "../src/content/site";
 
-const fullTitle = `${NAME} — ${TITLE}`;
+// Short enough to stay readable in a browser tab next to the HM avatar icon.
+const fullTitle = `${SHORT_NAME} — ${TITLE}`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
