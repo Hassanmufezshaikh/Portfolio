@@ -1,0 +1,80 @@
+.writing {
+  padding: var(--space-8) 5vw;
+}
+
+.intro {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: padding var(--transition-spring);
+}
+
+.row:hover {
+  padding-left: 12px;
+}
+
+.date {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+
+.row:hover .title {
+  color: var(--color-accent);
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.all {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+  .writing {
+    padding: var(--space-7) 5vw;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .row:hover {
+    padding-left: 0;
+  }
+}

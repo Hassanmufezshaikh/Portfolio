@@ -5,9 +5,10 @@ import Hero from "../src/components/Hero/Hero";
 import About from "../src/components/About/About";
 import Experience from "../src/components/Experience/Experience";
 import Projects from "../src/components/Projects/Projects";
+import Writing from "../src/components/Writing/Writing";
 import Contact from "../src/components/Contact/Contact";
 
-export default function HomeClient({ hasResume }) {
+export default function HomeClient({ hasResume, latestPosts }) {
   return (
     <>
       <Navbar />
@@ -16,6 +17,7 @@ export default function HomeClient({ hasResume }) {
         <About />
         <Experience />
         <Projects />
+        <Writing posts={latestPosts} />
         <Contact hasResume={hasResume} />
       </main>
     </>

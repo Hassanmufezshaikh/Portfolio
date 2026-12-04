@@ -69,6 +69,7 @@ function Contact({ hasResume = false }) {
           <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>About</a>
           <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')}>Experience</a>
           <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
+          <a href="/blog">Blog</a>
         </nav>
 
         <div className={styles.bottomRight}>
