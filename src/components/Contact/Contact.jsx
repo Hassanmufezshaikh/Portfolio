@@ -44,7 +44,7 @@ function Contact({ hasResume = false }) {
         },
       })
 
-      gsap.from(`.${styles.ctaBtn}`, {
+      gsap.from(`.${styles.ctaRow}`, {
         y: 30,
         opacity: 0,
         duration: 0.6,
@@ -79,8 +79,6 @@ function Contact({ hasResume = false }) {
     >
       {/* Top section */}
       <div className={styles.top}>
-        <span className={styles.label}>{content.label}</span>
-
         <div className={styles.headline}>
           <div className={styles.headlineStroke}>
             {splitChars(content.headlineStroke)}
@@ -90,17 +88,23 @@ function Contact({ hasResume = false }) {
           </div>
         </div>
 
+        <p className={styles.intro}>{content.intro}</p>
+
         <a href={`mailto:${content.email}`} className={styles.emailLink}>
           {content.email}
         </a>
 
         <div className={styles.ctaRow}>
-          <a href={`mailto:${content.email}`} className={styles.ctaBtn}>
-            {content.ctaLabel}
+          <a href={`mailto:${content.email}`} className={`btn3d ${styles.ctaBtn}`}>
+            <span className="btn3d-shadow" />
+            <span className="btn3d-edge" />
+            <span className="btn3d-front">{content.ctaLabel}</span>
           </a>
           {hasResume && (
-            <a href="/resume.pdf" download className={styles.ctaGhost}>
-              Download résumé ↓
+            <a href="/resume.pdf" download className="btn3d btn3d--ghost">
+              <span className="btn3d-shadow" />
+              <span className="btn3d-edge" />
+              <span className="btn3d-front">Download résumé</span>
             </a>
           )}
         </div>
@@ -117,9 +121,7 @@ function Contact({ hasResume = false }) {
 
         <nav className={styles.bottomCenter} aria-label="Footer navigation">
           <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>About</a>
-          <span className={styles.navDot}>·</span>
           <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')}>Experience</a>
-          <span className={styles.navDot}>·</span>
           <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
         </nav>
 

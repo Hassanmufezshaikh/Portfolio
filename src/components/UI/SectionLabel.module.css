@@ -1,22 +1,23 @@
-/* Reusable Section Label */
+/* Section heading */
 
-.label {
-  margin-bottom: var(--space-6);
-}
-
-.text {
+.heading {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-muted);
-  display: inline-block;
-  margin-bottom: var(--space-3);
+  font-weight: 800;
+  font-size: var(--text-2xl);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
 }
 
-.rule {
-  width: 100%;
-  height: 1px;
-  background: var(--color-border);
+/* A short neon bar under each heading, coloured by the drifting hue */
+.heading::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 18px var(--color-accent-glow);
 }

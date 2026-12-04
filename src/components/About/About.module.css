@@ -22,11 +22,10 @@
 
 .smallLabel {
   display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-text);
   margin-bottom: 12px;
 }
 
@@ -46,7 +45,7 @@
 }
 
 .years {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--color-muted);
   margin-top: 4px;
 }

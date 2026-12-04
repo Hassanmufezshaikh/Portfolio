@@ -1,12 +1,8 @@
 import styles from "./SectionLabel.module.css";
 
+/* Section heading. Renders a real <h2> so the page outline makes sense. */
 function SectionLabel({ title }) {
-  return (
-    <div className={styles.label}>
-      <span className={styles.text}>/ — {title}</span>
-      <div className={styles.rule} />
-    </div>
-  );
+  return <h2 className={styles.heading}>{title}</h2>;
 }
 
 export default SectionLabel;

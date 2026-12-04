@@ -1,19 +1,34 @@
 {
-  "label": "Let's talk",
-  "headlineStroke": "GOT A PROJECT",
-  "headlineAccent": "IN MIND?",
+  "headlineStroke": "Got something",
+  "headlineAccent": "to build?",
   "email": "hassanskh.dev@gmail.com",
-  "ctaLabel": "Start a conversation →",
+  "ctaLabel": "Email me",
   "footer": {
     "name": "Hassan Mufez Shaikh",
     "tagline": "Full Stack Developer",
     "builtWith": "Built with Next.js & GSAP."
   },
   "socials": [
-    { "label": "GitHub", "url": "https://github.com/Hassanmufezshaikh" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hassanmufezshaikh/" },
-    { "label": "X / Twitter", "url": "https://x.com/MufezA" },
-    { "label": "Upwork", "url": "https://www.upwork.com/freelancers/~01c054c8d77f02b864" },
-    { "label": "Fiverr", "url": "https://www.fiverr.com/hassanmufez" }
-  ]
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Hassanmufezshaikh"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hassanmufezshaikh/"
+    },
+    {
+      "label": "X / Twitter",
+      "url": "https://x.com/MufezA"
+    },
+    {
+      "label": "Upwork",
+      "url": "https://www.upwork.com/freelancers/~01c054c8d77f02b864"
+    },
+    {
+      "label": "Fiverr",
+      "url": "https://www.fiverr.com/hassanmufez"
+    }
+  ],
+  "intro": "I take on full-time roles and freelance work: web apps, FastAPI backends and AI agent features. The fastest way to reach me is email."
 }

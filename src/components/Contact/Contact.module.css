@@ -1,124 +1,91 @@
 /* Contact / Footer */
 
 .contact {
-  background: var(--color-bg-dark);
+  position: relative;
+  background:
+    radial-gradient(60% 50% at 0% 0%, var(--color-accent-soft), transparent 70%),
+    var(--color-surface);
+  border-top: 1px solid var(--color-border);
   padding: clamp(80px, 10vw, 140px) 5vw clamp(40px, 5vw, 64px);
 }
 
-/* Top section */
 .top {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.label {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.6);    /* was 0.4 — WCAG AA fix */
-  margin-bottom: var(--space-4);
+  align-items: flex-start;
+  max-width: 72rem;
 }
 
 .headline {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0;
+}
+
+.headlineStroke,
+.headlineAccent {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-3xl);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  overflow: hidden;
+  padding-bottom: 0.06em;
 }
 
 .headlineStroke {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--text-3xl);
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  overflow: hidden;
+  -webkit-text-stroke: 1.5px var(--color-text);
 }
 
 .headlineAccent {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--text-3xl);
-  color: #fff;                    /* white — cobalt blue is invisible on dark bg (2.23:1) */
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  overflow: hidden;
+  color: var(--color-accent);
+  text-shadow: 0 0 40px var(--color-accent-glow);
+}
+
+.intro {
+  font-size: var(--text-md);
+  color: var(--color-muted);
+  max-width: 52ch;
+  line-height: 1.6;
+  margin-top: var(--space-5);
 }
 
 .emailLink {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--text-xl);
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  margin-top: var(--space-5);
-  transition: color var(--transition-fast);
-  position: relative;
-}
-
-.emailLink::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition-base);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  margin-top: var(--space-4);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset var(--transition-spring), color var(--transition-fast);
+  overflow-wrap: anywhere;
 }
 
 .emailLink:hover {
-  color: #fff;
+  color: var(--color-accent);
+  text-underline-offset: 10px;
 }
 
-.emailLink:hover::after {
-  transform: scaleX(1);
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: var(--space-5);
 }
 
 .ctaBtn {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  background: var(--color-accent);
-  color: #fff;                    /* white on cobalt blue */
-  padding: 16px 36px;
-  border-radius: 6px;
-  margin-top: 32px;
-  transition: background var(--transition-fast), transform var(--transition-fast);
-}
-
-.ctaBtn:hover {
-  background: #fff;
-  color: var(--color-accent);
-  transform: scale(1.02);
-}
-
-.ctaBtn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.ctaBtn:active {
-  transform: scale(0.97);
+  /* layout handled by the global .btn3d */
 }
 
 /* Divider */
 .divider {
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  margin-top: 80px;
+  background: var(--color-border);
+  margin-top: 96px;
 }
 
 /* Bottom section */
@@ -140,54 +107,53 @@
 .footerName {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-sm);
-  color: #fff;
+  font-size: var(--text-base);
+  color: var(--color-text);
 }
 
 .footerTagline {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.6);    /* was 0.4 — WCAG AA fix */
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 .bottomCenter {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
 }
 
 .bottomCenter a {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.65);   /* was 0.5 — WCAG AA fix */
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
   transition: color var(--transition-fast);
 }
 
 .bottomCenter a:hover {
-  color: #fff;                    /* white — cobalt invisible on dark */
-}
-
-.navDot {
-  color: rgba(255, 255, 255, 0.45);   /* was 0.2 — WCAG AA fix */
+  color: var(--color-text);
 }
 
 .bottomRight {
   display: flex;
+  align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
-.socialIcon {
-  color: rgba(255, 255, 255, 0.65);   /* was 0.5 — WCAG AA fix */
-  transition: color var(--transition-fast), transform var(--transition-fast);
+.socialIcon,
+.socialText {
+  color: var(--color-muted);
   display: flex;
+  transition: color var(--transition-fast), transform var(--transition-spring);
 }
 
-.socialIcon:hover {
-  color: #fff;                    /* white — cobalt invisible on dark */
+.socialText {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.socialIcon:hover,
+.socialText:hover {
+  color: var(--color-accent);
   transform: translateY(-3px);
 }
 
@@ -197,10 +163,7 @@
 }
 
 .copyrightDivider {
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.06);
-  margin-bottom: var(--space-4);
+  display: none;
 }
 
 .copyrightRow {
@@ -211,13 +174,10 @@
 }
 
 .copyrightRow span {
-  font-family: var(--font-display);
-  font-weight: 500;
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.55);   /* was 0.25 — WCAG AA fix (4.5:1+ needed for small text) */
+  color: var(--color-muted);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .headlineStroke,
   .headlineAccent {

@@ -2,32 +2,45 @@
    GLOBAL STYLES — Portfolio
    ================================================ */
 
+/* The accent hue drifts cyan → violet → pink. Registering --hue as an
+   <angle> lets the browser interpolate it smoothly instead of snapping.
+   Technique: https://www.joshwcomeau.com/animation/color-shifting/ */
+@property --hue {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 190deg;
+}
+
 :root {
-  /* Colors */
-  --color-bg:        #F2F0EB;
-  --color-bg-dark:   #0F0F0D;
-  --color-surface:   #FFFFFF;
-  --color-text:      #111110;
-  --color-muted:     #6B6862;      /* WCAG AA 4.8:1 on --color-bg */
-  --color-border:    #E0DED7;
-  --color-decor:     #B0ACA4;      /* 3.1:1 on --color-bg — decorative large text only */
-  --color-accent:    #1F1FFF;      /* cobalt blue */
-  --color-accent-2:  #111110;
+  /* Base palette */
+  --color-bg:       #0B1020;   /* ink navy */
+  --color-surface:  #121A33;   /* deep */
+  --color-border:   #26315C;   /* line */
+  --color-text:     #E8ECF8;   /* paper — 15.6:1 on ink */
+  --color-muted:    #97A3C4;   /* fog — 7.6:1 on ink */
+  --color-on-accent:#0B1020;
+
+  /* Neon accent. Lightness 72% keeps even the bluest hue at ≥ 4.5:1 on ink. */
+  --hue: 190deg;
+  --color-accent:      hsl(var(--hue) 95% 72%);
+  --color-accent-soft: hsl(var(--hue) 95% 72% / 0.12);
+  --color-accent-glow: hsl(var(--hue) 95% 60% / 0.45);
 
   /* Fonts */
-  --font-display: 'Cabinet Grotesk', sans-serif;
-  --font-body:    'Satoshi', sans-serif;
-  --font-serif:   'Instrument Serif', serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body:    'Bricolage Grotesque', system-ui, sans-serif;
+  --font-serif:   'Source Serif 4', Georgia, serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
 
   /* Type scale (fluid) */
-  --text-xs:   clamp(0.65rem, 1vw, 0.72rem);
-  --text-sm:   clamp(0.8rem, 1.2vw, 0.875rem);
-  --text-base: clamp(0.95rem, 1.5vw, 1.05rem);
-  --text-md:   clamp(1.1rem, 2vw, 1.3rem);
-  --text-lg:   clamp(1.4rem, 2.5vw, 1.75rem);
-  --text-xl:   clamp(2rem, 4vw, 3rem);
-  --text-2xl:  clamp(3rem, 7vw, 6rem);
-  --text-3xl:  clamp(4.5rem, 12vw, 11rem);
+  --text-xs:   clamp(0.75rem, 1vw, 0.8rem);
+  --text-sm:   clamp(0.85rem, 1.2vw, 0.925rem);
+  --text-base: clamp(1rem, 1.5vw, 1.075rem);
+  --text-md:   clamp(1.125rem, 2vw, 1.3rem);
+  --text-lg:   clamp(1.35rem, 2.5vw, 1.7rem);
+  --text-xl:   clamp(1.9rem, 4vw, 2.8rem);
+  --text-2xl:  clamp(2.6rem, 6vw, 4.8rem);
+  --text-3xl:  clamp(3.6rem, 11vw, 9.5rem);
 
   /* Spacing */
   --space-1: 4px;
@@ -37,18 +50,59 @@
   --space-5: 40px;
   --space-6: 64px;
   --space-7: 64px;
-  --space-8: 80px;
+  --space-8: 112px;
 
   /* Radius */
   --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-md: 10px;
   --radius-lg: 20px;
   --radius-full: 100px;
+
+  /* Layered shadows tinted with the ink hue instead of pure black.
+     https://www.joshwcomeau.com/css/designing-shadows/ */
+  --shadow-color: 228deg 60% 3%;
+  --shadow-elevation-medium:
+    0.3px 0.5px 0.7px hsl(var(--shadow-color) / 0.36),
+    0.8px 1.6px 2px -0.8px hsl(var(--shadow-color) / 0.36),
+    2.1px 4.1px 5.2px -1.7px hsl(var(--shadow-color) / 0.36),
+    5px 10px 12.6px -2.5px hsl(var(--shadow-color) / 0.36);
+  --shadow-elevation-high:
+    0.3px 0.5px 0.7px hsl(var(--shadow-color) / 0.34),
+    1.5px 2.9px 3.7px -0.4px hsl(var(--shadow-color) / 0.34),
+    2.7px 5.4px 6.8px -0.7px hsl(var(--shadow-color) / 0.34),
+    4.5px 8.9px 11.2px -1.1px hsl(var(--shadow-color) / 0.34),
+    7.1px 14.3px 18px -1.4px hsl(var(--shadow-color) / 0.34),
+    11.2px 22.3px 28.1px -1.8px hsl(var(--shadow-color) / 0.34),
+    17px 33.9px 42.7px -2.1px hsl(var(--shadow-color) / 0.34);
+
+  /* Easing. Spring via linear() with a cubic-bezier fallback.
+     https://www.joshwcomeau.com/animation/linear-timing-function/ */
+  --ease-spring: cubic-bezier(0.3, 0.7, 0.4, 1.5);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Transition */
   --transition-fast: 0.2s ease;
   --transition-base: 0.35s ease;
-  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s var(--ease-out);
+  --transition-spring: 0.5s var(--ease-spring);
+
+  animation: hue-drift 24s ease-in-out infinite alternate;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+      1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
+      1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+      0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1
+    );
+  }
+}
+
+@keyframes hue-drift {
+  from { --hue: 185deg; }
+  to   { --hue: 330deg; }
 }
 
 /* Reset */
@@ -69,8 +123,10 @@ html, body {
 
 body {
   font-family: var(--font-body);
+  font-optical-sizing: auto;
   background: var(--color-bg);
   color: var(--color-text);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -97,19 +153,119 @@ ul, ol {
 
 ::selection {
   background: var(--color-accent);
-  color: #fff;                    /* white on cobalt blue for readability */
+  color: var(--color-on-accent);
 }
 
-/* Focus visible for accessibility
-   #1F1FFF on #F2F0EB = 6.89:1 — passes WCAG AA for
-   non-text UI (3:1 required). Cobalt blue works here. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Keep in-page anchors clear of the fixed navbar */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* 3D press button.
+   Three layers: a blurred shadow, a darker edge and the front face that moves.
+   https://www.joshwcomeau.com/animation/3d-button/ */
+.btn3d {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline-offset: 4px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: filter 250ms;
+}
+
+.btn3d-shadow,
+.btn3d-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.btn3d-shadow {
+  background: hsl(var(--shadow-color) / 0.5);
+  filter: blur(4px);
+  transform: translateY(2px);
+  transition: transform 600ms var(--ease-out);
+}
+
+.btn3d-edge {
+  background: linear-gradient(
+    to left,
+    hsl(var(--hue) 70% 28%) 0%,
+    hsl(var(--hue) 70% 40%) 8%,
+    hsl(var(--hue) 70% 40%) 92%,
+    hsl(var(--hue) 70% 28%) 100%
+  );
+}
+
+.btn3d-front {
+  position: relative;
+  display: block;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  transform: translateY(-4px);
+  transition: transform 600ms var(--ease-out);
+}
+
+.btn3d--ghost .btn3d-edge {
+  background: var(--color-border);
+}
+
+.btn3d--ghost .btn3d-front {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.btn3d:hover {
+  filter: brightness(110%);
+}
+
+.btn3d:hover .btn3d-front {
+  transform: translateY(-6px);
+  transition: transform 250ms var(--ease-spring);
+}
+
+.btn3d:active .btn3d-front {
+  transform: translateY(-2px);
+  transition: transform 34ms;
+}
+
+.btn3d:hover .btn3d-shadow {
+  transform: translateY(4px);
+  transition: transform 250ms var(--ease-spring);
+}
+
+.btn3d:active .btn3d-shadow {
+  transform: translateY(1px);
+  transition: transform 34ms;
+}
+
+.btn3d:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    animation: none;
+    --hue: 190deg;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -123,6 +279,6 @@ ul, ol {
   :root {
     --space-6: 36px;
     --space-7: 40px;
-    --space-8: 48px;
+    --space-8: 72px;
   }
 }

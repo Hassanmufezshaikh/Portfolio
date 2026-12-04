@@ -54,7 +54,6 @@
 
 .featured .name {
   font-size: var(--text-2xl);
-  font-stretch: 112%;
 }
 
 .description {
