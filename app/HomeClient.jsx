@@ -6,15 +6,15 @@ import About from "../src/components/About/About";
 import Projects from "../src/components/Projects/Projects";
 import Contact from "../src/components/Contact/Contact";
 
-export default function HomeClient() {
+export default function HomeClient({ hasResume }) {
   return (
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero hasResume={hasResume} />
         <About />
         <Projects />
-        <Contact />
+        <Contact hasResume={hasResume} />
       </main>
     </>
   );

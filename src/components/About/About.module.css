@@ -7,7 +7,7 @@
 .grid {
   display: grid;
   grid-template-columns: 3fr 8fr;
-  gap: 48px;
+  gap: 64px;
   align-items: start;
 }
 
@@ -15,45 +15,40 @@
 .leftCol {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 32px;
+  position: sticky;
+  top: 120px;
 }
 
-.decorNumber {
+.smallLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.education p {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.degree {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(6rem, 10vw, 9rem);
-  color: var(--color-decor);      /* WCAG 3:1 on bg — decorative large text */
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-}
-
-.sectionTitle {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--text-xl);
-  font-weight: 400;
+  font-weight: 700;
   color: var(--color-text);
 }
 
-.smallPhoto {
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  overflow: hidden;
-  margin-top: 16px;
+.school {
+  color: var(--color-muted);
 }
 
-.smallPhoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+.years {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  margin-top: 4px;
 }
 
 /* Right column */
@@ -65,9 +60,9 @@
 .pullQuote {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   color: var(--color-text);
-  line-height: 1.4;
+  line-height: 1.2;
   margin-bottom: 32px;
 }
 
@@ -75,30 +70,70 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 68ch;
 }
 
 .bio p {
-  font-family: var(--font-body);
-  font-weight: 400;
   font-size: var(--text-base);
   color: var(--color-muted);
   line-height: 1.72;
 }
 
-/* Skills */
-.skillsSection {
-  margin-top: 40px;
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-top: 48px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
-.skillsLabel {
+.stat {
+  background: var(--color-bg);
+  padding: 20px;
+}
+
+.statValue {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
+  font-size: var(--text-xl);
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.statLabel {
   font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* Skills */
+.skillsSection {
+  margin-top: 48px;
+}
+
+.skillGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skillGroup {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.groupName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
   color: var(--color-text);
-  display: block;
-  margin-bottom: 16px;
 }
 
 .skillsGrid {
@@ -108,34 +143,27 @@
 }
 
 .skillChip {
-  font-family: var(--font-body);
-  font-weight: 400;
   font-size: var(--text-sm);
+  color: var(--color-text);
   padding: 6px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
 }
 
 .skillChip:hover {
   border-color: var(--color-accent);
-  background: rgba(31, 31, 255, 0.06);
-}
-
-/* Currently at */
-.currentlyAt {
-  margin-top: 32px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  color: var(--color-text);
-}
-
-.currentlyAt strong {
-  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
 }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .about {
     padding: var(--space-7) 5vw;
@@ -146,12 +174,20 @@
     gap: 40px;
   }
 
-  .decorNumber {
-    font-size: clamp(4rem, 8vw, 6rem);
+  .leftCol {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
   }
 
-  .smallPhoto {
-    width: 140px;
-    height: 140px;
+  .leftCol > :first-child {
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .skillGroup {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

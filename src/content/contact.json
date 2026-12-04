@@ -2,17 +2,18 @@
   "label": "Let's talk",
   "headlineStroke": "GOT A PROJECT",
   "headlineAccent": "IN MIND?",
-  "email": "mohdkhan09.work@gmail.com",
+  "email": "hassanskh.dev@gmail.com",
   "ctaLabel": "Start a conversation →",
   "footer": {
-    "name": "Mohammed Khan",
-    "tagline": "Frontend Engineer",
-    "copyright": "© Mohammed Khan 2025",
-    "builtWith": "Built with React & GSAP."
+    "name": "Hassan Mufez Shaikh",
+    "tagline": "Full Stack Developer",
+    "builtWith": "Built with Next.js & GSAP."
   },
   "socials": [
-    { "label": "X / Twitter", "url": "https://x.com/MohammedKh35842" },
-    { "label": "GitHub", "url": "https://github.com/mohd-khan09" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mohammed-khan-627402203/" }
+    { "label": "GitHub", "url": "https://github.com/Hassanmufezshaikh" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hassanmufezshaikh/" },
+    { "label": "X / Twitter", "url": "https://x.com/MufezA" },
+    { "label": "Upwork", "url": "https://www.upwork.com/freelancers/~01c054c8d77f02b864" },
+    { "label": "Fiverr", "url": "https://www.fiverr.com/hassanmufez" }
   ]
 }

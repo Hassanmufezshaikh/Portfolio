@@ -10,6 +10,7 @@ import styles from './Navbar.module.css'
 
 const navLinks = [
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -157,9 +158,9 @@ function Navbar() {
           }}
           aria-label="Back to top"
         >
-          <span className={styles.mark}>✦</span>
+          <span className={styles.mark}>HM</span>
           <span className={styles.logoName}>
-            <span className={styles.logoFirstName}>Mohammed </span>Khan
+            <span className={styles.logoFirstName}>Hassan </span>Mufez
           </span>
         </a>
 

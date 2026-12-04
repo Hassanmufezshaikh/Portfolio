@@ -4,10 +4,11 @@ import { useRef, useContext } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { LenisContext } from "../../providers/LenisProvider";
+import Monogram from "../UI/Monogram";
 import content from "../../content/hero.json";
 import styles from "./Hero.module.css";
 
-function Hero() {
+function Hero({ hasResume = false }) {
   const containerRef = useRef(null);
   const lenisRef = useContext(LenisContext);
 
@@ -58,7 +59,7 @@ function Hero() {
           .from(
             `.${styles.photoWrap}`,
             {
-              scale: 1.06,
+              scale: 0.96,
               opacity: 0,
               duration: 1.4,
               ease: "power2.out",
@@ -105,18 +106,17 @@ function Hero() {
         <span className={styles.line3}>{content.subtitle}</span>
       </h1>
 
-      {/* Photo */}
+      {/* Profile card: monogram + quick facts */}
       <div className={styles.right}>
         <div className={styles.photoWrap}>
-          <img
-            src={content.photo.src}
-            alt={content.photo.alt}
-            className={styles.photo}
-            width={content.photo.width}
-            height={content.photo.height}
-          />
+          <Monogram initials="HM" photo={content.photo} label="Hassan Mufez Shaikh" />
+          <dl className={styles.facts}>
+            <div><dt>now</dt><dd>Senior System Engineer, AI Excellence · Infosys BPM</dd></div>
+            <div><dt>stack</dt><dd>React · Next.js · FastAPI · Google ADK</dd></div>
+            <div><dt>based</dt><dd>Bengaluru, India · open to remote</dd></div>
+          </dl>
           <div className={styles.badge}>
-            <span className={styles.badgeMark}>✦</span> {content.badge}
+            <span className={styles.badgeMark} aria-hidden="true" /> {content.badge}
           </div>
         </div>
       </div>
@@ -138,6 +138,11 @@ function Hero() {
         >
           {content.cta.secondary.label}
         </button>
+        {hasResume && (
+          <a className={styles.ctaGhost} href="/resume.pdf" download>
+            Résumé ↓
+          </a>
+        )}
       </div>
 
       {/* Scroll indicator */}

@@ -8,7 +8,9 @@ import { LenisContext } from '../../providers/LenisProvider'
 import content from '../../content/contact.json'
 import styles from './Contact.module.css'
 
-function Contact() {
+const ICONS = new Set(['X / Twitter', 'GitHub', 'LinkedIn'])
+
+function Contact({ hasResume = false }) {
   const sectionRef = useRef(null)
   const lenisRef = useContext(LenisContext)
 
@@ -92,9 +94,16 @@ function Contact() {
           {content.email}
         </a>
 
-        <a href={`mailto:${content.email}`} className={styles.ctaBtn}>
-          {content.ctaLabel}
-        </a>
+        <div className={styles.ctaRow}>
+          <a href={`mailto:${content.email}`} className={styles.ctaBtn}>
+            {content.ctaLabel}
+          </a>
+          {hasResume && (
+            <a href="/resume.pdf" download className={styles.ctaGhost}>
+              Download résumé ↓
+            </a>
+          )}
+        </div>
       </div>
 
       {/* Bottom section */}
@@ -109,12 +118,15 @@ function Contact() {
         <nav className={styles.bottomCenter} aria-label="Footer navigation">
           <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>About</a>
           <span className={styles.navDot}>·</span>
+          <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')}>Experience</a>
+          <span className={styles.navDot}>·</span>
           <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
         </nav>
 
         <div className={styles.bottomRight}>
           {content.socials.map((social) => (
-            <a key={social.label} href={social.url} aria-label={social.label} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+            <a key={social.label} href={social.url} aria-label={social.label} target="_blank" rel="noopener noreferrer" className={ICONS.has(social.label) ? styles.socialIcon : styles.socialText}>
+              {!ICONS.has(social.label) && social.label}
               {social.label === "X / Twitter" && (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -139,7 +151,7 @@ function Contact() {
       <div className={styles.copyright}>
         <div className={styles.copyrightDivider} />
         <div className={styles.copyrightRow}>
-          <span>{content.footer.copyright}</span>
+          <span>© {content.footer.name} {new Date().getFullYear()}</span>
           <span>{content.footer.builtWith}</span>
         </div>
       </div>
