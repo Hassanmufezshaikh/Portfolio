@@ -1,0 +1,9 @@
+{
+  "label": "Certifications",
+  "items": [
+    { "name": "Claude Certified Developer", "issuer": "Anthropic", "year": "2026" },
+    { "name": "Introduction to Model Context Protocol", "issuer": "Anthropic", "year": "2026" },
+    { "name": "Agentic AI Engineering", "issuer": "Udemy", "year": "2026" },
+    { "name": "DevOps Engineering", "issuer": "GeeksforGeeks", "year": "2024" }
+  ]
+}

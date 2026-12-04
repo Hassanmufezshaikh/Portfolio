@@ -1,0 +1,37 @@
+{
+  "sectionTitle": "Experience",
+  "intro": "Where I've been shipping.",
+  "roles": [
+    {
+      "role": "Senior System Engineer",
+      "company": "Infosys BPM",
+      "team": "AI Excellence Team",
+      "location": "Bengaluru, India",
+      "start": "Sep 2025",
+      "end": "Present",
+      "points": [
+        "Build LLM-powered enterprise applications and agent workflows with Google ADK and Gemini.",
+        "Created a reusable React component library adopted across internal products, cutting duplicate UI code and speeding up delivery.",
+        "Migrated legacy Angular modules to React and TypeScript, improving load time and maintainability.",
+        "Design async REST APIs with FastAPI and Pydantic, with request validation and error handling.",
+        "Ship containerised releases on Azure: build and tag Docker images, push to Azure Container Registry, deploy to Kubernetes."
+      ],
+      "stack": ["React", "TypeScript", "Angular", "Python", "FastAPI", "Google ADK", "Gemini", "Docker", "Kubernetes", "Azure"]
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "Future Education",
+      "location": "Bengaluru, India",
+      "start": "Jul 2023",
+      "end": "Sep 2025",
+      "points": [
+        "Built responsive, high-performance apps with React, Next.js and TypeScript for a large active user base.",
+        "Integrated 40+ REST APIs with robust error handling and caching, reducing fetch-related failures by 60%.",
+        "Managed the rollout of the LMS application across 10,000+ tablets.",
+        "Resolved 50+ production issues and improved Core Web Vitals with code splitting and lazy loading.",
+        "Led the SVN to GitHub migration across 10+ repositories; owned deployments on AWS S3 and CloudFront."
+      ],
+      "stack": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Shadcn/UI", "Axios", "Jest", "AWS"]
+    }
+  ]
+}

@@ -51,6 +51,29 @@
   margin-top: 4px;
 }
 
+.certList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.certList li {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.certName {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.certMeta {
+  color: var(--color-muted);
+}
+
 /* Right column */
 .rightCol {
   display: flex;

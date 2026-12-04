@@ -6,6 +6,7 @@ import gsap from "gsap";
 import SectionLabel from "../UI/SectionLabel";
 import Monogram from "../UI/Monogram";
 import content from "../../content/about.json";
+import certs from "../../content/certifications.json";
 import styles from "./About.module.css";
 
 function About() {
@@ -59,6 +60,17 @@ function About() {
             <p className={styles.degree}>{content.education.degree}</p>
             <p className={styles.school}>{content.education.school}</p>
             <p className={styles.years}>{content.education.years}</p>
+          </div>
+          <div className={styles.certs}>
+            <span className={styles.smallLabel}>{certs.label}</span>
+            <ul className={styles.certList}>
+              {certs.items.map((cert) => (
+                <li key={cert.name}>
+                  <span className={styles.certName}>{cert.name}</span>
+                  <span className={styles.certMeta}>{cert.issuer}, {cert.year}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
