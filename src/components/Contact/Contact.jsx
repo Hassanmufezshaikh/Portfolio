@@ -1,67 +1,15 @@
 "use client";
 
 import { useRef, useContext } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LenisContext } from '../../providers/LenisProvider'
 import content from '../../content/contact.json'
 import styles from './Contact.module.css'
 
-function Contact() {
+const ICONS = new Set(['X / Twitter', 'GitHub', 'LinkedIn'])
+
+function Contact({ hasResume = false }) {
   const sectionRef = useRef(null)
   const lenisRef = useContext(LenisContext)
-
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const chars1 = sectionRef.current.querySelectorAll(`.${styles.headlineStroke} span`)
-      const chars2 = sectionRef.current.querySelectorAll(`.${styles.headlineAccent} span`)
-
-      gsap.from([...chars1, ...chars2], {
-        y: 80,
-        opacity: 0,
-        stagger: 0.03,
-        duration: 0.8,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
-      })
-
-      gsap.from(`.${styles.emailLink}`, {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-        delay: 0.4,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
-      })
-
-      gsap.from(`.${styles.ctaBtn}`, {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-        delay: 0.5,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
-      })
-    })
-  }, { scope: sectionRef })
-
-  const splitChars = (text) =>
-    text.split('').map((char, i) => (
-      <span key={i} style={{ display: 'inline-block' }}>
-        {char === ' ' ? '\u00A0' : char}
-      </span>
-    ))
 
   const handleNavClick = (e, href) => {
     e.preventDefault()
@@ -77,24 +25,35 @@ function Contact() {
     >
       {/* Top section */}
       <div className={styles.top}>
-        <span className={styles.label}>{content.label}</span>
-
         <div className={styles.headline}>
           <div className={styles.headlineStroke}>
-            {splitChars(content.headlineStroke)}
+            {content.headlineStroke}
           </div>
           <div className={styles.headlineAccent}>
-            {splitChars(content.headlineAccent)}
+            {content.headlineAccent}
           </div>
         </div>
+
+        <p className={styles.intro}>{content.intro}</p>
 
         <a href={`mailto:${content.email}`} className={styles.emailLink}>
           {content.email}
         </a>
 
-        <a href={`mailto:${content.email}`} className={styles.ctaBtn}>
-          {content.ctaLabel}
-        </a>
+        <div className={styles.ctaRow}>
+          <a href={`mailto:${content.email}`} className={`btn3d ${styles.ctaBtn}`}>
+            <span className="btn3d-shadow" />
+            <span className="btn3d-edge" />
+            <span className="btn3d-front">{content.ctaLabel}</span>
+          </a>
+          {hasResume && (
+            <a href="/resume.pdf" download className="btn3d btn3d--ghost">
+              <span className="btn3d-shadow" />
+              <span className="btn3d-edge" />
+              <span className="btn3d-front">Download résumé</span>
+            </a>
+          )}
+        </div>
       </div>
 
       {/* Bottom section */}
@@ -108,15 +67,15 @@ function Contact() {
 
         <nav className={styles.bottomCenter} aria-label="Footer navigation">
           <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>About</a>
-          <span className={styles.navDot}>·</span>
+          <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')}>Experience</a>
           <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
-          <span className={styles.navDot}>·</span>
-          <a href="#writing" onClick={(e) => handleNavClick(e, '#writing')}>Writing</a>
+          <a href="/blog">Blog</a>
         </nav>
 
         <div className={styles.bottomRight}>
           {content.socials.map((social) => (
-            <a key={social.label} href={social.url} aria-label={social.label} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+            <a key={social.label} href={social.url} aria-label={social.label} target="_blank" rel="noopener noreferrer" className={ICONS.has(social.label) ? styles.socialIcon : styles.socialText}>
+              {!ICONS.has(social.label) && social.label}
               {social.label === "X / Twitter" && (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -141,7 +100,7 @@ function Contact() {
       <div className={styles.copyright}>
         <div className={styles.copyrightDivider} />
         <div className={styles.copyrightRow}>
-          <span>{content.footer.copyright}</span>
+          <span>© {content.footer.name} {new Date().getFullYear()}</span>
           <span>{content.footer.builtWith}</span>
         </div>
       </div>

@@ -13,10 +13,12 @@
   border-bottom: 1px solid transparent;
 }
 
+/* Frosted glass once the page scrolls.
+   https://www.joshwcomeau.com/css/backdrop-filter/ */
 .scrolled {
-  background: rgba(242, 240, 235, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: hsl(228deg 49% 8% / 0.7);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom-color: var(--color-border);
 }
 
@@ -39,17 +41,26 @@
 }
 
 .mark {
-  font-size: 18px;
-  color: var(--color-accent);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 16px var(--color-accent-glow);
   line-height: 1;
 }
 
 .logoName {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--text-base);
+  letter-spacing: -0.01em;
 }
 
 .logoFirstName {
@@ -79,7 +90,7 @@
   left: 0;
   width: 0;
   height: 0;
-  background: rgba(31, 31, 255, 0.09); /* cobalt accent, subtle */
+  background: var(--color-accent-soft);
   border-radius: var(--radius-full);
   z-index: 0;
   pointer-events: none;
@@ -90,8 +101,6 @@
   font-family: var(--font-body);
   font-weight: 500;
   font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   position: relative;
   z-index: 1; /* above the pill */
   padding: 7px 15px;
@@ -101,25 +110,6 @@
 .navLink:hover,
 .navLinkActive {
   color: var(--color-accent);
-}
-
-/* Resume pill */
-.resumeBtn {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 8px 20px;
-  border: 1.5px solid var(--color-text);
-  border-radius: var(--radius-full);
-  transition: background var(--transition-fast), color var(--transition-fast);
-}
-
-.resumeBtn:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #fff;                    /* white on cobalt blue */
 }
 
 /* Mobile right group (hamburger) */
@@ -177,7 +167,8 @@
   justify-content: center;
   padding: 80px 5vw 40px;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-elevation-high);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
@@ -200,26 +191,11 @@
   font-weight: 700;
   font-size: var(--text-lg);
   color: var(--color-text);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   transition: color var(--transition-fast);
 }
 
 .mobileLink:hover {
   color: var(--color-accent);
-}
-
-.mobileResume {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-sm);
-  color: #fff;
-  background: var(--color-accent);
-  padding: 14px 28px;
-  border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 16px;
 }
 
 /* Responsive */

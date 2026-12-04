@@ -1,116 +1,99 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPosts, getPost } from "../../../src/content/loader.server";
-import BlogPostClient from "./BlogPostClient";
+import ReactMarkdown from "react-markdown";
+import rehypeSlug from "rehype-slug";
+import { getAllPosts, getPost, SOURCE_LABELS } from "../../../src/lib/posts.server";
+import SourceIcon from "../../../src/components/Blog/SourceIcon";
+import { SITE_URL, NAME } from "../../../src/content/site";
+import styles from "../../../src/page-styles/Blog.module.css";
 
-export function generateStaticParams() {
-  const posts = getPosts();
-  return posts.map((post) => ({ slug: post.slug }));
+export const revalidate = 86400;
+// New Medium posts get a page on first visit, without a redeploy.
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return (await getAllPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) return {};
+  const post = await getPost(slug);
+  if (!post) return { title: "Post not found" };
 
   return {
     title: post.title,
     description: post.excerpt,
+    // The original (Medium / LinkedIn / X) stays the canonical copy.
+    alternates: { canonical: post.sourceUrl },
     openGraph: {
       type: "article",
-      title: `${post.title} | Mohammed Khan`,
+      title: post.title,
       description: post.excerpt,
-      url: `https://www.mohdkhan.com/blog/${post.slug}`,
-      images: [{ url: post.image }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${post.title} | Mohammed Khan`,
-      description: post.excerpt,
-      images: [post.image],
-    },
-    alternates: {
-      canonical: `https://www.mohdkhan.com/blog/${post.slug}`,
+      url: `/blog/${post.slug}`,
+      publishedTime: post.date,
+      ...(post.cover ? { images: [{ url: post.cover }] } : {}),
     },
   };
 }
 
+const fmt = (iso) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const posts = getPosts();
-  const post = getPost(slug);
-
+  const post = await getPost(slug);
   if (!post) notFound();
 
-  const currentIndex = posts.findIndex((p) => p.slug === slug);
-  const nextPost = posts[(currentIndex + 1) % posts.length];
-
-  const sameTopic = posts.filter(
-    (p) => p.slug !== slug && p.tag === post.tag,
-  );
-  const others = posts.filter(
-    (p) => p.slug !== slug && p.tag !== post.tag,
-  );
-  const relatedPosts = [...sameTopic, ...others].slice(0, 2);
-
-  const blogPostSchema = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        headline: post.title,
-        description: post.excerpt,
-        image: post.image,
-        author: {
-          "@type": "Person",
-          name: "Mohammed Khan",
-          url: "https://www.mohdkhan.com/",
-        },
-        publisher: {
-          "@type": "Person",
-          name: "Mohammed Khan",
-          url: "https://www.mohdkhan.com/",
-        },
-        datePublished: post.date,
-        url: `https://www.mohdkhan.com/blog/${post.slug}`,
-        mainEntityOfPage: `https://www.mohdkhan.com/blog/${post.slug}`,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://www.mohdkhan.com/",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blog",
-            item: "https://www.mohdkhan.com/#writing",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: post.title,
-            item: `https://www.mohdkhan.com/blog/${post.slug}`,
-          },
-        ],
-      },
-    ],
+    "@type": "BlogPosting",
+    headline: post.title,
+    datePublished: post.date,
+    author: { "@type": "Person", name: NAME, url: `${SITE_URL}/` },
+    url: `${SITE_URL}/blog/${post.slug}`,
+    mainEntityOfPage: post.sourceUrl,
+    ...(post.cover ? { image: post.cover } : {}),
   };
 
   return (
-    <>
+    <main className={styles.page}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <BlogPostClient
-        post={post}
-        nextPost={nextPost}
-        relatedPosts={relatedPosts}
-      />
-    </>
+      <article className={styles.article}>
+        <Link href="/blog" className={styles.back}>
+          All posts
+        </Link>
+
+        <h1 className={styles.articleTitle}>{post.title}</h1>
+        <p className={styles.meta}>
+          <time dateTime={post.date}>{fmt(post.date)}</time>
+          <span>{post.readingTime} min read</span>
+          <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.source}>
+            <SourceIcon source={post.source} />
+            First published on {SOURCE_LABELS[post.source]}
+          </a>
+        </p>
+
+        {post.cover && <img className={styles.articleCover} src={post.cover} alt="" />}
+
+        {post.format === "html" ? (
+          // Sanitised in src/lib/medium.server.js before it reaches this page.
+          <div className={styles.prose} dangerouslySetInnerHTML={{ __html: post.content }} />
+        ) : (
+          <div className={styles.prose}>
+            <ReactMarkdown rehypePlugins={[rehypeSlug]}>{post.content}</ReactMarkdown>
+          </div>
+        )}
+
+        <footer className={styles.articleFooter}>
+          <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer">
+            Comment on {SOURCE_LABELS[post.source]}
+          </a>
+          <Link href="/#contact">Get in touch</Link>
+        </footer>
+      </article>
+    </main>
   );
 }

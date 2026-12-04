@@ -1,18 +1,30 @@
 {
-  "eyebrow": "Frontend Engineer",
-  "greeting": "Hey, I'm",
-  "name": "Khan",
-  "subtitle": "An Engineer.",
-  "badge": "Mohammed Khan",
-  "body": "Building fast, accessible web experiences from pixel-perfect UIs to clean, maintainable code.",
-  "photo": {
-    "src": "/images/profile.png",
-    "alt": "Mohammed Khan — Frontend Engineer",
-    "width": 480,
-    "height": 640
-  },
+  "name": "Hassan Mufez",
+  "subtitle": "I build web apps and AI agents.",
+  "status": "Senior System Engineer at Infosys BPM in Bengaluru. Open to remote roles and freelance work.",
+  "pipelineHint": "Hover or tap a step to see what I've built with it.",
+  "pipeline": [
+    {
+      "id": "ui",
+      "label": "React UI",
+      "role": "Frontend",
+      "fact": "Shipped a React LMS to 10,000+ tablets and a component library reused across Infosys products."
+    },
+    {
+      "id": "api",
+      "label": "FastAPI",
+      "role": "Backend",
+      "fact": "Async REST APIs with FastAPI and Pydantic. Integrated 40+ APIs and cut fetch failures by 60%."
+    },
+    {
+      "id": "agent",
+      "label": "Gemini agent",
+      "role": "AI",
+      "fact": "Six multi-agent apps with Google ADK and Gemini, and LLM features in production at Infosys."
+    }
+  ],
   "cta": {
-    "primary": { "label": "View Blogs ↓", "target": "#projects" },
-    "secondary": { "label": "Say Hello →", "target": "#contact" }
+    "primary": { "label": "See my work", "target": "#projects" },
+    "secondary": { "label": "Email me", "target": "#contact" }
   }
 }

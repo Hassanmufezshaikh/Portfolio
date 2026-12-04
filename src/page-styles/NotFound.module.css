@@ -12,7 +12,8 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(5rem, 15vw, 12rem);
-  color: var(--color-border);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-accent);
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -37,18 +38,16 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-sm);
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-accent);
   padding: 14px 28px;
-  border-radius: 6px;
+  border-radius: 12px;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   margin-top: 32px;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .link:hover {
-  transform: scale(1.03);
-  box-shadow: 0 4px 20px rgba(31, 31, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px var(--color-accent-glow);
 }

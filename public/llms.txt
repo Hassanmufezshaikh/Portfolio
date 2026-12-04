@@ -1,26 +1,24 @@
-# Mohammed Khan — Frontend Engineer
+# Hassan Mufez Shaikh — Full Stack Developer
 
-> Personal portfolio and technical blog by Mohammed Khan, a Frontend Engineer building performant, accessible web experiences.
+> Personal portfolio of Hassan Mufez Shaikh, a Full Stack Developer in Bengaluru, India, building React/Next.js frontends, Python/FastAPI backends and AI agent applications.
 
 ## About
 
-Mohammed Khan is a Frontend Engineer specializing in React, JavaScript, TypeScript, Next.js, HTML/CSS, TailwindCSS, and CMS integrations. Currently open to new opportunities.
-
-- Email: hello@mohammedkhan.dev
-- GitHub: https://github.com/mohd-khan09
-- LinkedIn: https://www.linkedin.com/in/mohammed-khan-627402203/
-- X/Twitter: https://x.com/MohammedKh35842
-
-## Blog Posts
-
-- [How to Integrate Maps on Your Web Pages Using react-leaflet on Next.js](https://www.mohdkhan.com/blog/integrate-maps-react-leaflet-nextjs): Integrate interactive maps in Next.js using React-Leaflet and OpenStreetMap at zero cost.
-- [How We Cut Astro Build Time from 30 Minutes to 5 Minutes (83% Faster!)](https://www.mohdkhan.com/blog/cut-astro-build-time): Optimization strategies for reducing static site build times.
-- [Build Production-Ready UI with Figma's MCP Server + Cursor](https://www.mohdkhan.com/blog/figma-mcp-server-cursor): Using Model Context Protocol to connect Figma designs with AI-powered code editors.
-- [How to Implement a Custom Consent Banner with Google Analytics](https://www.mohdkhan.com/blog/custom-consent-banner-google-analytics): Build custom cookie consent banners in React with Google Tag Manager and GA4.
-- [Simplify Your API Calls with TanStack Query](https://www.mohdkhan.com/blog/tanstack-query-api-calls): Why TanStack Query beats useState and useEffect for data fetching.
-- [How to Use Web Workers to Filter Large Datasets Without Freezing Your UI](https://www.mohdkhan.com/blog/web-workers-filter-large-datasets): Offload heavy filtering to Web Workers to keep your UI responsive.
-- [Building Interactive Dashboards with Recharts and React-Grid-Layout](https://www.mohdkhan.com/blog/interactive-dashboards-recharts): Create draggable, resizable dashboard widgets with data visualization.
+Hassan has 3+ years of experience shipping production web apps. He is a Senior System Engineer in the AI Excellence Team at Infosys BPM (since Sep 2025), building LLM-powered enterprise apps and agent workflows with Google ADK and Gemini. Previously a Frontend Developer at Future Education (Jul 2023 – Sep 2025). Open to remote roles.
 
 ## Skills
 
-React, JavaScript, TypeScript, HTML, CSS, Next.js, TailwindCSS, GSAP, Framer Motion, CMS (Sanity, Contentful)
+React, Next.js, TypeScript, Angular, Tailwind CSS, Python, FastAPI, Node.js, MongoDB, MySQL, Docker, Kubernetes, Azure, AWS, Google ADK, Gemini, MCP, LangChain, RAG.
+
+## Projects
+
+- [Supariwale](https://www.supariwale.in): Website and mobile app for areca nut traders. React + FastAPI.
+- [AI Agents](https://github.com/Hassanmufezshaikh/AI-Agents): Six multi-agent systems built with Google ADK and Gemini.
+- [RAG Pipeline](https://github.com/Hassanmufezshaikh/RAG-Pipeline-LangChain-and-Gemini-Colab): Retrieval-augmented generation with LangChain and Gemini.
+
+## Links
+
+- GitHub: https://github.com/Hassanmufezshaikh
+- LinkedIn: https://www.linkedin.com/in/hassanmufezshaikh/
+- X: https://x.com/MufezA
+- Email: hassanskh.dev@gmail.com

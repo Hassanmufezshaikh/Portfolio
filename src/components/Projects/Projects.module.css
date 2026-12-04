@@ -1,142 +1,23 @@
-/* Podcasts Section */
+/* Projects Section */
 
 .projects {
   padding: var(--space-8) 5vw;
 }
 
 .intro {
-  margin-bottom: var(--space-6);
-}
-
-.introText {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--text-xl);
-  color: var(--color-text);
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 120px;
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Each podcast row */
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.rowReverse .quoteCol {
-  order: 2;
-}
-
-.rowReverse .videoCol {
-  order: 1;
-}
-
-/* Quote column */
-.quoteCol {
-  position: relative;
-  padding-left: 8px;
-}
-
-.quoteOpen {
-  font-family: var(--font-serif);
-  font-size: clamp(4rem, 8vw, 7rem);
-  color: var(--color-accent);
-  line-height: 0.6;
-  display: block;
-  margin-bottom: -4px;
-  opacity: 0.3;
-}
-
-.quoteText {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: var(--text-md);
-  color: var(--color-text);
-  line-height: 1.7;
-}
-
-.word {
-  display: inline-block;
-  will-change: opacity, transform;
-  margin-right: 0.3em;
-}
-
-.meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
-}
-
-.title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.guest {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-/* Video column */
-.videoCol {
-  width: 100%;
-}
-
-.videoWrap {
-  position: relative;
-  width: 100%;
-  padding-top: 56.25%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: #000;
-  will-change: transform;
-}
-
-.videoWrap iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
   .projects {
     padding: var(--space-7) 5vw;
-  }
-
-  .list {
-    gap: 48px;
-  }
-
-  .row {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .rowReverse .quoteCol,
-  .rowReverse .videoCol {
-    order: unset;
-  }
-
-  .quoteOpen {
-    font-size: 3rem;
   }
 }

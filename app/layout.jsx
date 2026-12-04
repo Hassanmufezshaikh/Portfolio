@@ -1,140 +1,100 @@
 import "../src/styles/global.css";
 import LenisProvider from "../src/providers/LenisProvider";
+import {
+  SITE_URL,
+  NAME,
+  SHORT_NAME,
+  TITLE,
+  DESCRIPTION,
+  EMAIL,
+  SAME_AS,
+} from "../src/content/site";
+
+// Short enough to stay readable in a browser tab next to the HM avatar icon.
+const fullTitle = `${SHORT_NAME} — ${TITLE}`;
 
 export const metadata = {
-  metadataBase: new URL("https://www.mohdkhan.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohammed Khan — Frontend Engineer",
-    template: "%s | Mohammed Khan",
+    default: fullTitle,
+    template: `%s | ${SHORT_NAME}`,
   },
-  description:
-    "Frontend Engineer building performant, accessible web experiences with React, TypeScript, and Next.js.",
-  authors: [{ name: "Mohammed Khan" }],
+  description: DESCRIPTION,
+  authors: [{ name: NAME, url: SITE_URL }],
   openGraph: {
     type: "website",
-    siteName: "Mohammed Khan",
-    title: "Mohammed Khan — Frontend Engineer",
-    description:
-      "Frontend Engineer building performant, accessible web experiences with React, TypeScript, and Next.js.",
-    url: "https://www.mohdkhan.com/",
-    images: [{ url: "/images/profile.png", width: 1200, height: 630 }],
+    siteName: NAME,
+    title: fullTitle,
+    description: DESCRIPTION,
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Khan — Frontend Engineer",
-    description:
-      "Frontend Engineer building performant, accessible web experiences with React, TypeScript, and Next.js.",
-    images: ["/images/profile.png"],
+    title: fullTitle,
+    description: DESCRIPTION,
+    creator: "@MufezA",
   },
   alternates: {
-    canonical: "https://www.mohdkhan.com/",
+    canonical: "/",
   },
-  icons: {
-    icon: "/images/profile-sm.png",
-  },
-  other: {
-    "application/ld+json": JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          name: "Mohammed Khan",
-          url: "https://www.mohdkhan.com/",
-          description:
-            "Frontend Engineer building performant, accessible web experiences with React, TypeScript, and Next.js.",
+};
+
+export const viewport = {
+  themeColor: "#0B1020",
+  colorScheme: "dark",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: NAME,
+      url: `${SITE_URL}/`,
+      description: DESCRIPTION,
+    },
+    {
+      "@type": "ProfilePage",
+      mainEntity: {
+        "@type": "Person",
+        name: NAME,
+        alternateName: SHORT_NAME,
+        url: `${SITE_URL}/`,
+        jobTitle: TITLE,
+        email: `mailto:${EMAIL}`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bengaluru",
+          addressCountry: "IN",
         },
-        {
-          "@type": "ProfilePage",
-          mainEntity: {
-            "@type": "Person",
-            name: "Mohammed Khan",
-            url: "https://www.mohdkhan.com/",
-            jobTitle: "Frontend Engineer",
-            email: "mohdkhan09.work@gmail.com",
-            knowsAbout: [
-              "React",
-              "JavaScript",
-              "TypeScript",
-              "Next.js",
-              "TailwindCSS",
-              "GSAP",
-              "Web Performance",
-              "Accessibility",
-            ],
-            sameAs: [
-              "https://github.com/mohd-khan09",
-              "https://www.linkedin.com/in/mohammed-khan-627402203/",
-              "https://x.com/MohammedKh35842",
-            ],
-          },
+        worksFor: { "@type": "Organization", name: "Infosys BPM" },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Sahyadri College of Engineering & Management",
         },
-      ],
-    }),
-  },
+        knowsAbout: [
+          "React", "Next.js", "TypeScript", "Python", "FastAPI",
+          "AI Agents", "Google ADK", "Gemini", "MCP", "Docker", "Kubernetes",
+        ],
+        sameAs: SAME_AS,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          rel="preconnect"
-          href="https://api.fontshare.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
           rel="stylesheet"
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebSite",
-                  name: "Mohammed Khan",
-                  url: "https://www.mohdkhan.com/",
-                  description:
-                    "Frontend Engineer building performant, accessible web experiences with React, TypeScript, and Next.js.",
-                },
-                {
-                  "@type": "ProfilePage",
-                  mainEntity: {
-                    "@type": "Person",
-                    name: "Mohammed Khan",
-                    url: "https://www.mohdkhan.com/",
-                    jobTitle: "Frontend Engineer",
-                    email: "mohdkhan09.work@gmail.com",
-                    knowsAbout: [
-                      "React", "JavaScript", "TypeScript", "Next.js",
-                      "TailwindCSS", "GSAP", "Web Performance", "Accessibility",
-                    ],
-                    sameAs: [
-                      "https://github.com/mohd-khan09",
-                      "https://www.linkedin.com/in/mohammed-khan-627402203/",
-                      "https://x.com/MohammedKh35842",
-                    ],
-                  },
-                },
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body>

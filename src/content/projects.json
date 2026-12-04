@@ -1,0 +1,108 @@
+{
+  "sectionTitle": "Projects",
+  "intro": "Things I've built.",
+  "items": [
+    {
+      "name": "Supariwale",
+      "category": "Own product",
+      "year": "2026",
+      "description": "Website and mobile app for GST-registered areca nut traders: browse inspected, graded stock with photos and specs, then order whole bags from your phone.",
+      "stack": [
+        "React",
+        "FastAPI",
+        "Python",
+        "Mobile UI"
+      ],
+      "image": "/images/projects/supariwale.jpg",
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://www.supariwale.in"
+        }
+      ]
+    },
+    {
+      "name": "AI Agents",
+      "category": "Multi-agent AI",
+      "year": "2026",
+      "description": "Six agentic AI apps covering sequential pipelines, parallel research, manager-worker orchestration, human-in-the-loop, MCP tools and reflection.",
+      "stack": [
+        "Python",
+        "Google ADK",
+        "Gemini",
+        "MCP"
+      ],
+      "image": "/images/projects/ai-agents.jpg",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Hassanmufezshaikh/AI-Agents"
+        }
+      ]
+    },
+    {
+      "name": "RAG Pipeline",
+      "category": "AI retrieval",
+      "year": "2026",
+      "description": "Retrieval-augmented generation pipeline that answers questions over your own documents using LangChain and Gemini.",
+      "stack": [
+        "Python",
+        "LangChain",
+        "Gemini",
+        "Colab"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Hassanmufezshaikh/RAG-Pipeline-LangChain-and-Gemini-Colab"
+        }
+      ]
+    },
+    {
+      "name": "Enterprise LMS",
+      "category": "Client work",
+      "year": "2023–25",
+      "description": "Learning management system built in React and rolled out to 10,000+ tablets, backed by 40+ integrated REST APIs.",
+      "stack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "AWS"
+      ],
+      "links": []
+    },
+    {
+      "name": "Bank Modern App",
+      "category": "Frontend",
+      "year": "2024",
+      "description": "Responsive fintech landing page built with React and a utility-first design system.",
+      "stack": [
+        "React",
+        "Tailwind CSS",
+        "Vite"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Hassanmufezshaikh/bank-modern-app"
+        }
+      ]
+    },
+    {
+      "name": "GPT-3 Website",
+      "category": "Frontend",
+      "year": "2024",
+      "description": "Marketing site UI for an AI product, built from a Figma design in React.",
+      "stack": [
+        "React",
+        "CSS"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Hassanmufezshaikh/GPT-3-WEBSITE"
+        }
+      ]
+    }
+  ]
+}

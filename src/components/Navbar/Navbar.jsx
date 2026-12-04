@@ -10,9 +10,9 @@ import styles from './Navbar.module.css'
 
 const navLinks = [
   { label: 'About', href: '#about' },
-  { label: 'Talks', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Writing', href: '#writing' },
-  { label: 'Travel', href: '/travel' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -43,21 +43,25 @@ function Navbar() {
     })
   }, [])
 
-  /* Drive the active link: the route's link when on /travel, otherwise the
-     section currently scrolled into view on the home page. */
+  /* Drive the active link: the section currently scrolled into view on the home page. */
   useGSAP(() => {
-    if (pathname === '/travel') { setActive('/travel'); return }
     if (pathname !== '/') { setActive(null); return }
 
     setActive(sectionLinks[0].href)
-    const triggers = sectionLinks.map(({ href }) =>
-      ScrollTrigger.create({
-        trigger: href, // e.g. "#about"
-        start: 'top 60%',
-        end: 'bottom 60%',
-        onToggle: (self) => { if (self.isActive) setActive(href) },
-      }),
-    )
+    // Pass the section elements themselves: useGSAP's scope would otherwise
+    // look for "#about" etc. inside the header, find nothing, and leave every
+    // trigger permanently active (so the last link, Contact, always won).
+    const triggers = sectionLinks
+      .map(({ href }) => [href, document.querySelector(href)])
+      .filter(([, el]) => el)
+      .map(([href, el]) =>
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 60%',
+          end: 'bottom 60%',
+          onToggle: (self) => { if (self.isActive) setActive(href) },
+        }),
+      )
     return () => triggers.forEach((t) => t.kill())
   }, { dependencies: [pathname], scope: navRef })
 
@@ -100,7 +104,7 @@ function Navbar() {
     e.preventDefault()
     setMenuOpen(false)
 
-    // Route links (e.g. /travel) navigate normally
+    // Route links navigate normally
     if (href.startsWith('/')) {
       router.push(href)
       return
@@ -161,9 +165,9 @@ function Navbar() {
           }}
           aria-label="Back to top"
         >
-          <span className={styles.mark}>✦</span>
+          <span className={styles.mark}>HM</span>
           <span className={styles.logoName}>
-            <span className={styles.logoFirstName}>Mohammed </span>Khan
+            <span className={styles.logoFirstName}>Hassan </span>Mufez
           </span>
         </a>
 
