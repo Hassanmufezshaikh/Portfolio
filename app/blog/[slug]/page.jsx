@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }) {
   };
 
   return (
-    <main className={styles.page}>
+    <main id="main" tabIndex={-1} className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }) {
         <h1 className={styles.articleTitle}>{post.title}</h1>
         <p className={styles.meta}>
           <time dateTime={post.date}>{fmt(post.date)}</time>
-          <span>{post.readingTime} min read</span>
+          {post.readingTime >= 2 && <span>{post.readingTime} min read</span>}
           <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.source}>
             <SourceIcon source={post.source} />
             First published on {SOURCE_LABELS[post.source]}

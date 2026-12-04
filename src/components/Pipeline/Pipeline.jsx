@@ -4,7 +4,9 @@ import { Fragment, useState } from "react";
 import styles from "./Pipeline.module.css";
 
 /* React UI → FastAPI → Gemini agent, with signals travelling between steps.
-   Hover, focus or tap a step to pause the flow and read what Hassan built with it. */
+   Hover, focus or tap a step to pause the flow and read what Hassan built with it.
+   A tap fires focus and then click, so click must set the step, not toggle it,
+   or the fact would vanish again straight away on touch screens. */
 function Pipeline({ steps, hint }) {
   const [active, setActive] = useState(null);
   const current = steps.find((s) => s.id === active);
@@ -29,7 +31,7 @@ function Pipeline({ steps, hint }) {
                 onMouseEnter={() => setActive(step.id)}
                 onFocus={() => setActive(step.id)}
                 onBlur={() => setActive(null)}
-                onClick={() => setActive((cur) => (cur === step.id ? null : step.id))}
+                onClick={() => setActive(step.id)}
               >
                 <span className={styles.role}>{step.role}</span>
                 <span className={styles.label}>{step.label}</span>

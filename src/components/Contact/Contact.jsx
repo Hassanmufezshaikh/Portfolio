@@ -25,14 +25,14 @@ function Contact({ hasResume = false }) {
     >
       {/* Top section */}
       <div className={styles.top}>
-        <div className={styles.headline}>
-          <div className={styles.headlineStroke}>
+        <h2 className={styles.headline}>
+          <span className={styles.headlineStroke}>
             {content.headlineStroke}
-          </div>
-          <div className={styles.headlineAccent}>
+          </span>{' '}
+          <span className={styles.headlineAccent}>
             {content.headlineAccent}
-          </div>
-        </div>
+          </span>
+        </h2>
 
         <p className={styles.intro}>{content.intro}</p>
 
@@ -69,7 +69,8 @@ function Contact({ hasResume = false }) {
           <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>About</a>
           <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')}>Experience</a>
           <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
-          <a href="/blog">Blog</a>
+          <a href="/blog">Writing</a>
+          <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')}>Contact</a>
         </nav>
 
         <div className={styles.bottomRight}>

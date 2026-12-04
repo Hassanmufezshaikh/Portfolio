@@ -46,6 +46,14 @@ export function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
+/* Medium headings often start with a keycap or emoji ("1️⃣ Controlled Components").
+   Drop it so headings read cleanly and their slugs stay plain. */
+const LEADING_EMOJI = /(<h[2-4][^>]*>(?:\s*<(?:strong|b|em)>)?)\s*(?:[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}\uFE0F?)\s*/gu;
+
+function stripHeadingEmoji(html) {
+  return html.replace(LEADING_EMOJI, "$1");
+}
+
 function stripTracking(url) {
   return url.split("?")[0];
 }
@@ -78,7 +86,7 @@ export async function getMediumPosts() {
       const raw = String(item["content:encoded"] ?? "");
       const cover = raw.match(/<img[^>]+src="([^"]+)"/)?.[1] ?? null;
       // The cover image is shown above the article, so drop it from the body.
-      const body = raw.replace(/^<figure>.*?<\/figure>/, "");
+      const body = stripHeadingEmoji(raw.replace(/^<figure>.*?<\/figure>/, ""));
       const tags = [].concat(item.category ?? []).map(String);
 
       return {

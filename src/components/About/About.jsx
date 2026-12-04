@@ -28,7 +28,17 @@ function About() {
               {certs.items.map((cert) => (
                 <li key={cert.name}>
                   <span className={styles.certName}>{cert.name}</span>
-                  <span className={styles.certMeta}>{cert.issuer}, {cert.year}</span>
+                  <span className={styles.certMeta}>
+                    {cert.issuer}, {cert.year}
+                    {cert.url && (
+                      <>
+                        {' · '}
+                        <a href={cert.url} target="_blank" rel="noopener noreferrer" className={styles.certLink}>
+                          Verify<span className="sr-only"> {cert.name} (opens in a new tab)</span>
+                        </a>
+                      </>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -47,7 +47,7 @@ function Navbar() {
   useGSAP(() => {
     if (pathname !== '/') { setActive(null); return }
 
-    setActive(sectionLinks[0].href)
+    setActive(null)
     // Pass the section elements themselves: useGSAP's scope would otherwise
     // look for "#about" etc. inside the header, find nothing, and leave every
     // trigger permanently active (so the last link, Contact, always won).
@@ -59,7 +59,11 @@ function Navbar() {
           trigger: el,
           start: 'top 60%',
           end: 'bottom 60%',
-          onToggle: (self) => { if (self.isActive) setActive(href) },
+          onToggle: (self) => {
+            if (self.isActive) setActive(href)
+            // Scrolling back up past About into the hero clears the pill.
+            else if (href === sectionLinks[0].href && self.direction < 0) setActive(null)
+          },
         }),
       )
     return () => triggers.forEach((t) => t.kill())

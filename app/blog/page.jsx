@@ -7,7 +7,7 @@ export const revalidate = 86400;
 export const metadata = {
   title: "Blog",
   description:
-    "Hassan Mufez Shaikh writes about React, TypeScript, FastAPI and building AI agents. Posts from Medium, LinkedIn and X.",
+    "Hassan Mufez Shaikh writes about React, TypeScript, FastAPI and building AI agents. Posts from Medium and LinkedIn.",
   alternates: { canonical: "/blog" },
 };
 
@@ -19,12 +19,12 @@ export default async function BlogPage() {
   );
 
   return (
-    <main className={styles.page}>
+    <main id="main" tabIndex={-1} className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.heading}>Writing</h1>
         <p className={styles.lede}>
-          Notes on React, TypeScript, FastAPI and building with AI, collected from Medium,
-          LinkedIn and X.
+          Notes on React, TypeScript, FastAPI and building with AI, collected from Medium
+          and LinkedIn.
         </p>
       </header>
       <BlogList posts={posts} />

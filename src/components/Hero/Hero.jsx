@@ -30,6 +30,7 @@ function Hero({ hasResume = false }) {
   );
 
   const scrollTo = (target) => (e) => {
+    if (!target.startsWith("#")) return;
     e.preventDefault();
     if (lenisRef?.current) lenisRef.current.scrollTo(target, { offset: -80 });
     else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
