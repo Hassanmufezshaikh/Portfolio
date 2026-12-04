@@ -10,9 +10,7 @@ import styles from './Navbar.module.css'
 
 const navLinks = [
   { label: 'About', href: '#about' },
-  { label: 'Talks', href: '#projects' },
-  { label: 'Writing', href: '#writing' },
-  { label: 'Travel', href: '/travel' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -43,10 +41,8 @@ function Navbar() {
     })
   }, [])
 
-  /* Drive the active link: the route's link when on /travel, otherwise the
-     section currently scrolled into view on the home page. */
+  /* Drive the active link: the section currently scrolled into view on the home page. */
   useGSAP(() => {
-    if (pathname === '/travel') { setActive('/travel'); return }
     if (pathname !== '/') { setActive(null); return }
 
     setActive(sectionLinks[0].href)
@@ -100,7 +96,7 @@ function Navbar() {
     e.preventDefault()
     setMenuOpen(false)
 
-    // Route links (e.g. /travel) navigate normally
+    // Route links navigate normally
     if (href.startsWith('/')) {
       router.push(href)
       return

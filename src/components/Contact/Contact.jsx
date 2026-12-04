@@ -110,8 +110,6 @@ function Contact() {
           <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>About</a>
           <span className={styles.navDot}>·</span>
           <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
-          <span className={styles.navDot}>·</span>
-          <a href="#writing" onClick={(e) => handleNavClick(e, '#writing')}>Writing</a>
         </nav>
 
         <div className={styles.bottomRight}>
