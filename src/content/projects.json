@@ -4,7 +4,7 @@
   "items": [
     {
       "name": "Supariwale",
-      "category": "Product · Full stack",
+      "category": "Own product",
       "year": "2026",
       "description": "Website and mobile app for GST-registered areca nut traders: browse inspected, graded stock with photos and specs, then order whole bags from your phone.",
       "stack": [
@@ -23,7 +23,7 @@
     },
     {
       "name": "AI Agents",
-      "category": "AI · Multi-agent systems",
+      "category": "Multi-agent AI",
       "year": "2026",
       "description": "Six agentic AI apps covering sequential pipelines, parallel research, manager-worker orchestration, human-in-the-loop, MCP tools and reflection.",
       "stack": [
@@ -42,7 +42,7 @@
     },
     {
       "name": "RAG Pipeline",
-      "category": "AI · Retrieval",
+      "category": "AI retrieval",
       "year": "2026",
       "description": "Retrieval-augmented generation pipeline that answers questions over your own documents using LangChain and Gemini.",
       "stack": [
@@ -60,7 +60,7 @@
     },
     {
       "name": "Enterprise LMS",
-      "category": "Work · Frontend",
+      "category": "Client work",
       "year": "2023–25",
       "description": "Learning management system built in React and rolled out to 10,000+ tablets, backed by 40+ integrated REST APIs.",
       "stack": [
@@ -73,7 +73,7 @@
     },
     {
       "name": "Bank Modern App",
-      "category": "Frontend · UI",
+      "category": "Frontend",
       "year": "2024",
       "description": "Responsive fintech landing page built with React and a utility-first design system.",
       "stack": [
@@ -90,7 +90,7 @@
     },
     {
       "name": "GPT-3 Website",
-      "category": "Frontend · UI",
+      "category": "Frontend",
       "year": "2024",
       "description": "Marketing site UI for an AI product, built from a Figma design in React.",
       "stack": [

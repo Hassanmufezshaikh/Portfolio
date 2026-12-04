@@ -19,12 +19,18 @@
 
 .compact .info {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: 48px;
-  align-items: baseline;
 }
 
-.compact .meta { grid-column: 1; grid-row: 1 / span 2; }
+.compact .meta        { grid-column: 1; grid-row: 1; }
+.compact .name        { grid-column: 1; grid-row: 2 / span 2; font-size: var(--text-lg); }
+.compact .description { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.compact .stack       { grid-column: 2; grid-row: 3; margin-top: 16px; }
+.compact .links       { grid-column: 2; grid-row: 4; margin-top: 16px; }
+
+.meta { grid-column: 1; grid-row: 1 / span 2; }
 .compact .name { grid-column: 1; }
 .compact .description,
 .compact .stack,
@@ -158,6 +164,10 @@
 
   .compact .description {
     margin-top: 12px;
+  }
+
+  .compact .name {
+    grid-row: auto;
   }
 }
 

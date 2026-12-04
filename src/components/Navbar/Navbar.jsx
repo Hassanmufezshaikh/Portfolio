@@ -47,14 +47,20 @@ function Navbar() {
     if (pathname !== '/') { setActive(null); return }
 
     setActive(sectionLinks[0].href)
-    const triggers = sectionLinks.map(({ href }) =>
-      ScrollTrigger.create({
-        trigger: href, // e.g. "#about"
-        start: 'top 60%',
-        end: 'bottom 60%',
-        onToggle: (self) => { if (self.isActive) setActive(href) },
-      }),
-    )
+    // Pass the section elements themselves: useGSAP's scope would otherwise
+    // look for "#about" etc. inside the header, find nothing, and leave every
+    // trigger permanently active (so the last link, Contact, always won).
+    const triggers = sectionLinks
+      .map(({ href }) => [href, document.querySelector(href)])
+      .filter(([, el]) => el)
+      .map(([href, el]) =>
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 60%',
+          end: 'bottom 60%',
+          onToggle: (self) => { if (self.isActive) setActive(href) },
+        }),
+      )
     return () => triggers.forEach((t) => t.kill())
   }, { dependencies: [pathname], scope: navRef })
 

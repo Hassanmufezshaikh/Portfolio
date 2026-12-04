@@ -1,8 +1,3 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import SectionLabel from "../UI/SectionLabel";
 import Monogram from "../UI/Monogram";
 import content from "../../content/about.json";
@@ -10,42 +5,8 @@ import certs from "../../content/certifications.json";
 import styles from "./About.module.css";
 
 function About() {
-  const sectionRef = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(`.${styles.leftCol}`, {
-          x: -40,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 80%" },
-        });
-        gsap.from(`.${styles.rightCol}`, {
-          x: 40,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 80%" },
-        });
-        gsap.from(`.${styles.stat}`, {
-          y: 24,
-          opacity: 0,
-          stagger: 0.08,
-          duration: 0.6,
-          ease: "power3.out",
-          scrollTrigger: { trigger: `.${styles.stats}`, start: "top 85%" },
-        });
-      });
-    },
-    { scope: sectionRef },
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="about"
       className={styles.about}
       aria-label="About Me"

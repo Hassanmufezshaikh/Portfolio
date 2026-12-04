@@ -28,13 +28,11 @@
   font-size: var(--text-3xl);
   line-height: 0.9;
   letter-spacing: -0.045em;
-  overflow: hidden;
   padding-bottom: 0.06em;
 }
 
 .headlineStroke {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-text);
+  color: var(--color-text);
 }
 
 .headlineAccent {

@@ -4,7 +4,7 @@ import { useRef, useContext } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { LenisContext } from "../../providers/LenisProvider";
-import Monogram from "../UI/Monogram";
+import Pipeline from "../Pipeline/Pipeline";
 import content from "../../content/hero.json";
 import styles from "./Hero.module.css";
 
@@ -12,143 +12,71 @@ function Hero({ hasResume = false }) {
   const containerRef = useRef(null);
   const lenisRef = useContext(LenisContext);
 
-  const nameChars = content.name.split("");
-
+  /* The page's one orchestrated entrance: name, line, pipeline, buttons. */
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-        tl.from(`.${styles.eyebrow}`, {
-          y: 20,
-          opacity: 0,
-          duration: 0.6,
-          delay: 0.2,
-        })
-          .from(
-            `.${styles.line1}`,
-            { y: 30, opacity: 0, duration: 0.7 },
-            "-=0.3",
-          )
-          .from(
-            `.${styles.nameChar}`,
-            {
-              y: "100%",
-              opacity: 0,
-              stagger: 0.04,
-              duration: 0.8,
-            },
-            "-=0.4",
-          )
-          .from(
-            `.${styles.line3}`,
-            { y: 30, opacity: 0, duration: 0.6 },
-            "-=0.4",
-          )
-          .from(
-            `.${styles.body}`,
-            { y: 20, opacity: 0, duration: 0.6 },
-            "-=0.3",
-          )
-          .from(
-            `.${styles.ctas}`,
-            { y: 20, opacity: 0, duration: 0.5 },
-            "-=0.3",
-          )
-          .from(
-            `.${styles.photoWrap}`,
-            {
-              scale: 0.96,
-              opacity: 0,
-              duration: 1.4,
-              ease: "power2.out",
-            },
-            0.3,
-          );
-
-        /* Floating badge animation */
-        gsap.to(`.${styles.badge}`, {
-          y: -6,
-          repeat: -1,
-          yoyo: true,
-          duration: 2.5,
-          ease: "sine.inOut",
-        });
+        gsap
+          .timeline({ defaults: { ease: "power4.out" } })
+          .from(`.${styles.nameChar}`, { yPercent: 110, stagger: 0.035, duration: 0.9, delay: 0.15 })
+          .from(`.${styles.subtitle}`, { y: 24, opacity: 0, duration: 0.7 }, "-=0.5")
+          .from(`.${styles.status}`, { opacity: 0, duration: 0.6 }, "-=0.4")
+          .from(`.${styles.pipelineWrap}`, { y: 30, opacity: 0, duration: 0.8 }, "-=0.3")
+          .from(`.${styles.ctas}`, { y: 20, opacity: 0, duration: 0.6 }, "-=0.5");
       });
     },
     { scope: containerRef },
   );
 
-  return (
-    <section
-      ref={containerRef}
-      className={styles.hero}
-      aria-label="Introduction"
-    >
-      {/* Eyebrow tag */}
-      <div className={styles.eyebrow}>
-        <span className={styles.tag}>
-          {content.eyebrow} <span className={styles.dot}>·</span>
-        </span>
-      </div>
+  const scrollTo = (target) => (e) => {
+    e.preventDefault();
+    if (lenisRef?.current) lenisRef.current.scrollTo(target, { offset: -80 });
+    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+  };
 
-      {/* Headline */}
-      <h1 className={styles.headline}>
-        <span className={styles.line1}>{content.greeting}</span>
-        <div className={styles.nameWrap}>
-          {nameChars.map((char, i) => (
-            <span key={i} className={styles.nameChar}>
-              {char === " " ? "\u00A0" : char}
-            </span>
-          ))}
-        </div>
-        <span className={styles.line3}>{content.subtitle}</span>
+  return (
+    <section ref={containerRef} className={styles.hero} aria-label="Introduction">
+      <div className={styles.glow} aria-hidden="true" />
+
+      <h1 className={styles.name} aria-label={content.name}>
+        {content.name.split(" ").map((word) => (
+          <span key={word} className={styles.word} aria-hidden="true">
+            {word.split("").map((char, i) => (
+              <span key={i} className={styles.nameChar}>
+                {char}
+              </span>
+            ))}
+          </span>
+        ))}
       </h1>
 
-      {/* Profile card: monogram + quick facts */}
-      <div className={styles.right}>
-        <div className={styles.photoWrap}>
-          <Monogram initials="HM" photo={content.photo} label="Hassan Mufez Shaikh" />
-          <dl className={styles.facts}>
-            <div><dt>now</dt><dd>Senior System Engineer, AI Excellence · Infosys BPM</dd></div>
-            <div><dt>stack</dt><dd>React · Next.js · FastAPI · Google ADK</dd></div>
-            <div><dt>based</dt><dd>Bengaluru, India · open to remote</dd></div>
-          </dl>
-          <div className={styles.badge}>
-            <span className={styles.badgeMark} aria-hidden="true" /> {content.badge}
-          </div>
-        </div>
+      <p className={styles.subtitle}>{content.subtitle}</p>
+      <p className={styles.status}>
+        <span className={styles.statusDot} aria-hidden="true" />
+        {content.status}
+      </p>
+
+      <div className={styles.pipelineWrap}>
+        <Pipeline steps={content.pipeline} hint={content.pipelineHint} />
       </div>
 
-      {/* Body */}
-      <p className={styles.body}>{content.body}</p>
-
-      {/* CTA buttons */}
       <div className={styles.ctas}>
-        <button
-          className={styles.ctaPrimary}
-          onClick={() => lenisRef.current?.scrollTo(content.cta.primary.target, { offset: -80 })}
-        >
-          {content.cta.primary.label}
-        </button>
-        <button
-          className={styles.ctaSecondary}
-          onClick={() => lenisRef.current?.scrollTo(content.cta.secondary.target, { offset: -80 })}
-        >
-          {content.cta.secondary.label}
-        </button>
+        <a href={content.cta.primary.target} onClick={scrollTo(content.cta.primary.target)} className="btn3d">
+          <span className="btn3d-shadow" />
+          <span className="btn3d-edge" />
+          <span className="btn3d-front">{content.cta.primary.label}</span>
+        </a>
+        <a href={content.cta.secondary.target} onClick={scrollTo(content.cta.secondary.target)} className="btn3d btn3d--ghost">
+          <span className="btn3d-shadow" />
+          <span className="btn3d-edge" />
+          <span className="btn3d-front">{content.cta.secondary.label}</span>
+        </a>
         {hasResume && (
-          <a className={styles.ctaGhost} href="/resume.pdf" download>
-            Résumé ↓
+          <a href="/resume.pdf" download className={styles.resumeLink}>
+            Download résumé (PDF)
           </a>
         )}
-      </div>
-
-      {/* Scroll indicator */}
-      <div className={styles.scrollIndicator}>
-        <span className={styles.scrollLine} />
-        <span className={styles.scrollText}>Scroll</span>
       </div>
     </section>
   );

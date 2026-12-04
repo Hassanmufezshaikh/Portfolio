@@ -1,9 +1,6 @@
 "use client";
 
 import { useRef, useContext } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LenisContext } from '../../providers/LenisProvider'
 import content from '../../content/contact.json'
 import styles from './Contact.module.css'
@@ -13,57 +10,6 @@ const ICONS = new Set(['X / Twitter', 'GitHub', 'LinkedIn'])
 function Contact({ hasResume = false }) {
   const sectionRef = useRef(null)
   const lenisRef = useContext(LenisContext)
-
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const chars1 = sectionRef.current.querySelectorAll(`.${styles.headlineStroke} span`)
-      const chars2 = sectionRef.current.querySelectorAll(`.${styles.headlineAccent} span`)
-
-      gsap.from([...chars1, ...chars2], {
-        y: 80,
-        opacity: 0,
-        stagger: 0.03,
-        duration: 0.8,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
-      })
-
-      gsap.from(`.${styles.emailLink}`, {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-        delay: 0.4,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
-      })
-
-      gsap.from(`.${styles.ctaRow}`, {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-        delay: 0.5,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
-      })
-    })
-  }, { scope: sectionRef })
-
-  const splitChars = (text) =>
-    text.split('').map((char, i) => (
-      <span key={i} style={{ display: 'inline-block' }}>
-        {char === ' ' ? '\u00A0' : char}
-      </span>
-    ))
 
   const handleNavClick = (e, href) => {
     e.preventDefault()
@@ -81,10 +27,10 @@ function Contact({ hasResume = false }) {
       <div className={styles.top}>
         <div className={styles.headline}>
           <div className={styles.headlineStroke}>
-            {splitChars(content.headlineStroke)}
+            {content.headlineStroke}
           </div>
           <div className={styles.headlineAccent}>
-            {splitChars(content.headlineAccent)}
+            {content.headlineAccent}
           </div>
         </div>
 

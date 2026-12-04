@@ -26,15 +26,6 @@ function Experience() {
           },
         });
 
-        gsap.utils.toArray(`.${styles.item}`).forEach((item) => {
-          gsap.from(item, {
-            y: 40,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: item, start: "top 82%" },
-          });
-        });
       });
     },
     { scope: sectionRef },
@@ -64,10 +55,8 @@ function Experience() {
 
             <div className={styles.body}>
               <h3 className={styles.role}>{job.role}</h3>
-              <p className={styles.company}>
-                {job.company}
-                {job.team && <span className={styles.team}> · {job.team}</span>}
-              </p>
+              <p className={styles.company}>{job.company}</p>
+              {job.team && <p className={styles.team}>{job.team}</p>}
               <ul className={styles.points}>
                 {job.points.map((point) => (
                   <li key={point}>{point}</li>
