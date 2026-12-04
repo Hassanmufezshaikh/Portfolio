@@ -1,0 +1,49 @@
+/* Skeleton styles; visual polish comes in a follow-up PR. */
+.life {
+  padding: var(--space-8) 5vw;
+}
+
+.intro {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+  max-width: 56ch;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  margin-bottom: var(--space-5);
+}
+
+.item {
+  background: var(--color-text);
+  padding: 10px 10px 36px;
+  border-radius: 4px;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: var(--shadow-elevation-medium);
+  position: relative;
+}
+
+.item img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-size: var(--text-sm);
+  color: var(--color-on-accent);
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 5px;
+}
