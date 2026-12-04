@@ -32,7 +32,7 @@
         "Gemini",
         "MCP"
       ],
-      "image": "/covers/projects/ai-agents",
+      "image": "/images/projects/ai-agents.webp",
       "links": [
         {
           "label": "GitHub",
@@ -51,7 +51,7 @@
         "Gemini",
         "Colab"
       ],
-      "image": "/covers/projects/rag-pipeline",
+      "image": "/images/projects/rag-pipeline.webp",
       "links": [
         {
           "label": "GitHub",
@@ -70,7 +70,7 @@
         "TypeScript",
         "AWS"
       ],
-      "image": "/covers/projects/enterprise-lms",
+      "image": "/images/projects/enterprise-lms.webp",
       "links": []
     },
     {

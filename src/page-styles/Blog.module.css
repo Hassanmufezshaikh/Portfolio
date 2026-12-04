@@ -2,7 +2,6 @@
 
 .page {
   padding: 140px 5vw var(--space-8);
-  max-width: 72rem;
 }
 
 .header {
@@ -70,8 +69,8 @@
 
 .card {
   display: grid;
-  grid-template-columns: 1fr 240px;
-  gap: 40px;
+  grid-template-columns: 1fr clamp(240px, 28vw, 420px);
+  gap: clamp(40px, 5vw, 80px);
   align-items: center;
   padding: var(--space-5) 0;
   border-bottom: 1px solid var(--color-border);
@@ -134,9 +133,148 @@ a.source:hover {
   transform: rotate(-1.5deg) scale(1.02);
 }
 
-/* Article */
-.article {
-  max-width: 46rem;
+/* Article: uses the full width. Title and cover side by side, then the post
+   next to a sticky sidebar, so no half of the screen is left empty. */
+.pageWide {
+  max-width: none;
+}
+
+.articleHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.articleHeader:not(:has(img)) {
+  grid-template-columns: 1fr;
+}
+
+.articleBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.articleMain {
+  min-width: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: var(--space-5);
+}
+
+.sideCard {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+.sideHeading {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+.moreList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.moreItem {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.moreItem img {
+  width: 96px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.moreItem > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.moreTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  transition: color var(--transition-fast);
+}
+
+.moreItem:hover .moreTitle {
+  color: var(--color-accent);
+}
+
+.moreMeta {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.sideCta {
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--color-accent-soft), transparent 70%),
+    var(--color-surface);
+}
+
+.sideCta p {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.sideLink {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.sideLink:hover {
+  color: var(--color-accent);
 }
 
 .back {
@@ -172,7 +310,6 @@ a.source:hover {
 
 .articleCover {
   width: 100%;
-  margin: var(--space-5) 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-elevation-high);
@@ -286,6 +423,18 @@ a.source:hover {
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-underline-offset: 5px;
+}
+
+@media (max-width: 1000px) {
+  .articleHeader,
+  .articleBody {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    margin-top: var(--space-6);
+  }
 }
 
 @media (max-width: 768px) {
