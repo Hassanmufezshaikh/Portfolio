@@ -1,5 +1,15 @@
+import { Outfit, JetBrains_Mono, Source_Serif_4, Sriracha } from "next/font/google";
 import "../src/styles/global.css";
 import LenisProvider from "../src/providers/LenisProvider";
+import { ThemeProvider, themeInitScript } from "../src/providers/ThemeProvider";
+import { SoundProvider } from "../src/providers/SoundProvider";
+
+// Self-hosted at build time by next/font: no layout shift, no third-party request.
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-jetbrains", display: "swap" });
+const sourceSerif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-source-serif", display: "swap" });
+const sriracha = Sriracha({ subsets: ["latin"], weight: "400", variable: "--font-sriracha", display: "swap" });
+const fontVars = [outfit, jetbrains, sourceSerif, sriracha].map((f) => f.variable).join(" ");
 import {
   SITE_URL,
   NAME,
@@ -40,8 +50,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0B1020",
-  colorScheme: "dark",
+  themeColor: "#FBFAF7",
+  colorScheme: "light dark",
 };
 
 const jsonLd = {
@@ -84,14 +94,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={fontVars} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
-          rel="stylesheet"
-        />
+        {/* Must run before paint: applies the saved theme so there's no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -99,7 +105,11 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <LenisProvider>{children}</LenisProvider>
+        <ThemeProvider>
+          <SoundProvider>
+            <LenisProvider>{children}</LenisProvider>
+          </SoundProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

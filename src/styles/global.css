@@ -11,30 +11,87 @@
   initial-value: 190deg;
 }
 
-:root {
+/* Light is the default theme. A tiny inline script in app/layout.jsx sets
+   data-theme="dark" before first paint when the visitor chose (or their OS
+   prefers) dark, so there is no flash of the wrong theme. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Base palette: warm paper + ink */
+  --color-bg:       #FBFAF7;   /* paper */
+  --color-surface:  #FFFFFF;
+  --color-surface-2:#F3F1FA;   /* subtle lavender wash for cards/code */
+  --color-border:   #E3E0EE;
+  --color-text:     #14161C;   /* 17.9:1 on paper */
+  --color-muted:    #575D6C;   /* 6.6:1 on paper */
+  --color-on-accent:#FFFFFF;
+  --color-nav-glass: hsl(40deg 33% 98% / 0.78);
+
+  /* Accent: indigo, fixed hue in light mode. L 52% keeps ≥ 5.5:1 on paper. */
+  --hue: 248deg;
+  --color-accent:      hsl(var(--hue) 72% 52%);
+  --color-accent-soft: hsl(var(--hue) 72% 52% / 0.1);
+  --color-accent-glow: hsl(var(--hue) 72% 60% / 0.3);
+  --color-accent-2:    hsl(330deg 78% 48%);   /* pink, for highlights */
+
+  --color-brand:      hsl(248deg 72% 52%);
+  --color-brand-glow: hsl(248deg 72% 60% / 0.3);
+
+  /* Code blocks & callouts */
+  --color-code-bg:        hsl(235deg 60% 97%);
+  --color-code-highlight: hsl(235deg 70% 91%);
+  --color-code-text:      #1E2030;
+  --color-callout-info:    hsl(210deg 90% 45%);
+  --color-callout-warn:    hsl(32deg 95% 42%);
+  --color-callout-success: hsl(150deg 65% 32%);
+
+  --shadow-color: 235deg 25% 55%;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
   /* Base palette */
   --color-bg:       #0B1020;   /* ink navy */
   --color-surface:  #121A33;   /* deep */
+  --color-surface-2:#172042;
   --color-border:   #26315C;   /* line */
   --color-text:     #E8ECF8;   /* paper — 15.6:1 on ink */
   --color-muted:    #97A3C4;   /* fog — 7.6:1 on ink */
   --color-on-accent:#0B1020;
+  --color-nav-glass: hsl(228deg 49% 8% / 0.7);
 
   /* Neon accent. Lightness 72% keeps even the bluest hue at ≥ 4.5:1 on ink. */
   --hue: 190deg;
   --color-accent:      hsl(var(--hue) 95% 72%);
   --color-accent-soft: hsl(var(--hue) 95% 72% / 0.12);
   --color-accent-glow: hsl(var(--hue) 95% 60% / 0.45);
+  --color-accent-2:    hsl(330deg 95% 75%);
 
   /* Fixed brand colour for the logo, which should not drift with --hue. */
   --color-brand:      hsl(190deg 95% 72%);
   --color-brand-glow: hsl(190deg 95% 60% / 0.45);
 
-  /* Fonts */
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body:    'Bricolage Grotesque', system-ui, sans-serif;
-  --font-serif:   'Source Serif 4', Georgia, serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --color-code-bg:        hsl(228deg 45% 9%);
+  --color-code-highlight: hsl(228deg 45% 16%);
+  --color-code-text:      #E8ECF8;
+  --color-callout-info:    hsl(205deg 90% 65%);
+  --color-callout-warn:    hsl(38deg 95% 62%);
+  --color-callout-success: hsl(150deg 60% 55%);
+
+  --shadow-color: 228deg 60% 3%;
+
+  animation: hue-drift 24s ease-in-out infinite alternate;
+}
+
+:root {
+  /* Fonts (families loaded with next/font in app/layout.jsx) */
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-body:    var(--font-outfit), system-ui, sans-serif;
+  --font-serif:   var(--font-source-serif), Georgia, serif;
+  --font-mono:    var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand:    var(--font-sriracha), 'Comic Sans MS', cursive;
 
   /* Type scale (fluid) */
   --text-xs:   clamp(0.75rem, 1vw, 0.8rem);
@@ -52,9 +109,9 @@
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 40px;
-  --space-6: 64px;
-  --space-7: 64px;
-  --space-8: 112px;
+  --space-6: 48px;
+  --space-7: 48px;
+  --space-8: 80px;   /* tightened from 112px for a more compact page */
 
   /* Radius */
   --radius-sm: 4px;
@@ -62,9 +119,8 @@
   --radius-lg: 20px;
   --radius-full: 100px;
 
-  /* Layered shadows tinted with the ink hue instead of pure black.
+  /* Layered shadows tinted per theme (--shadow-color) instead of pure black.
      https://www.joshwcomeau.com/css/designing-shadows/ */
-  --shadow-color: 228deg 60% 3%;
   --shadow-elevation-medium:
     0.3px 0.5px 0.7px hsl(var(--shadow-color) / 0.36),
     0.8px 1.6px 2px -0.8px hsl(var(--shadow-color) / 0.36),
@@ -89,8 +145,6 @@
   --transition-base: 0.35s ease;
   --transition-slow: 0.6s var(--ease-out);
   --transition-spring: 0.5s var(--ease-spring);
-
-  animation: hue-drift 24s ease-in-out infinite alternate;
 }
 
 @supports (transition-timing-function: linear(0, 1)) {
@@ -130,7 +184,7 @@ body {
   font-optical-sizing: auto;
   background: var(--color-bg);
   color: var(--color-text);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -263,10 +317,34 @@ section[id] {
   outline: none;
 }
 
+/* While the theme switches, freeze transitions so borders/shadows don't
+   animate one by one (ThemeProvider adds this class for one frame). */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Links in running text: underline that draws in from the left. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 2px;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root,
+  [data-theme="dark"] {
     animation: none;
+  }
+  [data-theme="dark"] {
     --hue: 190deg;
   }
 
