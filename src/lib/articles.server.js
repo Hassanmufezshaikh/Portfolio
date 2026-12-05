@@ -62,7 +62,9 @@ function readArticles() {
         updated: a.updated ? new Date(a.updated).toISOString() : null,
         readingTime: Math.max(2, Math.round(proseWords / 220 + codeLines / 60)),
         headings: extractHeadings(body),
-        cover: `/covers/learn/${slug}`,
+        // A real photo from frontmatter wins; the generated card is only a fallback.
+        cover: a.cover ?? `/covers/learn/${slug}`,
+        coverCredit: a.coverCredit ?? null,
         content: body,
       };
     })

@@ -4,6 +4,7 @@ date: 2024-09-14
 source: linkedin
 sourceUrl: https://www.linkedin.com/feed/update/urn:li:activity:7240657495331872768/
 tags: [Networking, Linux, Cloud]
+cover: /images/notes/network-configuration.webp
 ---
 
 Sharing some essential network commands that I've found useful:

@@ -81,6 +81,24 @@ export default async function ArticlePage({ params }) {
         </p>
       </header>
 
+      {!article.cover.startsWith("/covers/") && (
+        <figure className={styles.heroFigure}>
+          <img src={article.cover} alt="" width="1280" height="769" className={styles.heroImage} />
+          {article.coverCredit && (
+            <figcaption className={styles.heroCredit}>
+              Photo by{" "}
+              <a href={`${article.coverCredit.url}?utm_source=hassan_portfolio&utm_medium=referral`} target="_blank" rel="noopener noreferrer">
+                {article.coverCredit.name}
+              </a>{" "}
+              on{" "}
+              <a href="https://unsplash.com/?utm_source=hassan_portfolio&utm_medium=referral" target="_blank" rel="noopener noreferrer">
+                Unsplash
+              </a>
+            </figcaption>
+          )}
+        </figure>
+      )}
+
       <div className={styles.layout}>
         <article className={styles.prose}>
           <ArticleBody source={article.content} />
