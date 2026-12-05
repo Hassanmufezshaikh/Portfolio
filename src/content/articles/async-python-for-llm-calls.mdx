@@ -1,0 +1,170 @@
+---
+title: "Async Python for slow LLM calls"
+summary: "An LLM call can take seconds. Learn asyncio.gather, timeouts and concurrency limits by running a simulated LLM client right in your browser."
+category: python
+level: Intermediate
+date: 2026-11-12
+tags: [Python, asyncio, LLM, Performance]
+---
+
+When your app calls a large language model, most of the time is spent **waiting**: on the network, and on the model generating tokens. A single call can easily take 2–10 seconds. Make five of them one after another and your user waits half a minute.
+
+Async Python lets you wait for many things at once. Below, every example uses a **fake LLM** that just sleeps, so you can run it in your browser with no API key.
+
+## The slow way: one at a time
+
+<PythonRunner
+  title="sequential.py"
+  code={`import asyncio, time
+
+async def fake_llm(prompt: str, seconds: float = 1.0) -> str:
+    """Pretend to call an LLM: wait, then answer."""
+    await asyncio.sleep(seconds)
+    return f"answer to '{prompt}'"
+
+async def main():
+    prompts = ["summarise", "translate", "classify"]
+    start = time.perf_counter()
+    for p in prompts:
+        result = await fake_llm(p)
+        print(result)
+    print(f"took {time.perf_counter() - start:.1f}s")
+
+await main()
+`}
+/>
+
+About **3 seconds**: each `await` waits for one call to finish before starting the next.
+
+<Callout type="psst" title="Why 'await main()' and not asyncio.run?">
+In a normal script you'd write `asyncio.run(main())`. This page already runs inside an event loop (the browser's), so the runner lets you `await` at the top level, like a Jupyter notebook.
+</Callout>
+
+## The fast way: asyncio.gather
+
+`asyncio.gather` starts several coroutines **together** and waits until all of them are done. Results come back in the same order you passed them in.
+
+<PythonRunner
+  title="concurrent.py"
+  code={`import asyncio, time
+
+async def fake_llm(prompt: str, seconds: float = 1.0) -> str:
+    await asyncio.sleep(seconds)
+    return f"answer to '{prompt}'"
+
+async def main():
+    prompts = ["summarise", "translate", "classify"]
+    start = time.perf_counter()
+    results = await asyncio.gather(*(fake_llm(p) for p in prompts))
+    for r in results:
+        print(r)
+    print(f"took {time.perf_counter() - start:.1f}s")
+
+await main()
+`}
+/>
+
+About **1 second** for all three. The calls overlap their waiting time. This is concurrency, not parallelism: there's still one thread, it just doesn't sit idle.
+
+## Timeouts: never wait forever
+
+Models sometimes hang. Wrap calls in a timeout so one slow request can't freeze your whole endpoint:
+
+<PythonRunner
+  title="timeouts.py"
+  code={`import asyncio
+
+async def fake_llm(prompt: str, seconds: float) -> str:
+    await asyncio.sleep(seconds)
+    return f"answer to '{prompt}'"
+
+async def ask(prompt: str, seconds: float, timeout: float = 1.5) -> str:
+    try:
+        return await asyncio.wait_for(fake_llm(prompt, seconds), timeout)
+    except asyncio.TimeoutError:
+        return f"⏱️ '{prompt}' timed out after {timeout}s"
+
+async def main():
+    results = await asyncio.gather(
+        ask("fast question", 0.5),
+        ask("slow question", 3.0),
+    )
+    print("\\n".join(results))
+
+await main()
+`}
+/>
+
+## Errors: don't let one failure kill the batch
+
+By default, if any coroutine in `gather` raises, the exception bubbles up and you lose the other results. Pass `return_exceptions=True` to get exceptions back as values instead:
+
+```python {3}
+results = await asyncio.gather(
+    *(call_llm(p) for p in prompts),
+    return_exceptions=True,
+)
+for prompt, r in zip(prompts, results):
+    if isinstance(r, Exception):
+        log.warning("failed %s: %s", prompt, r)
+```
+
+## Limit concurrency with a semaphore
+
+LLM providers rate-limit you. Firing 200 requests at once will get most of them rejected. An `asyncio.Semaphore` caps how many run at the same time:
+
+<PythonRunner
+  title="semaphore.py"
+  code={`import asyncio, time
+
+limit = asyncio.Semaphore(3)   # at most 3 calls in flight
+
+async def fake_llm(i: int) -> str:
+    async with limit:
+        print(f"start {i}")
+        await asyncio.sleep(0.5)
+        return f"done {i}"
+
+async def main():
+    start = time.perf_counter()
+    results = await asyncio.gather(*(fake_llm(i) for i in range(9)))
+    print(results)
+    print(f"9 calls, 3 at a time: {time.perf_counter() - start:.1f}s")
+
+await main()
+`}
+/>
+
+Nine calls, three at a time, half a second each: about **1.5 seconds**, and never more than three requests in flight.
+
+## In a FastAPI endpoint
+
+FastAPI runs `async def` endpoints on the event loop, so you can use all of this directly. Use an **async** HTTP client (like `httpx.AsyncClient` or the provider's async SDK), never a blocking one, inside `async def`:
+
+```python title="main.py" {7}
+import asyncio
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.post("/analyse")
+async def analyse(text: str):
+    summary, sentiment, keywords = await asyncio.gather(
+        llm.summarise(text),
+        llm.sentiment(text),
+        llm.keywords(text),
+    )
+    return {"summary": summary, "sentiment": sentiment, "keywords": keywords}
+```
+
+<Callout type="warning" title="The blocking-call trap">
+Calling `time.sleep()` or a synchronous `requests.get()` inside an `async def` endpoint blocks the **whole event loop**: every other request waits too. If you must call blocking code, use a plain `def` endpoint (FastAPI runs those in a thread pool) or `await asyncio.to_thread(fn)`.
+</Callout>
+
+## Key takeaways
+
+- `await` in a loop runs calls one after another; `asyncio.gather` runs them concurrently.
+- Always add timeouts with `asyncio.wait_for`.
+- Use `return_exceptions=True` so one failure doesn't lose the whole batch.
+- Cap concurrency with a `Semaphore` to respect rate limits.
+- Inside `async def`, only use async I/O libraries.

@@ -6,12 +6,15 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LenisContext } from '../../providers/LenisProvider'
+import { useSound } from '../../providers/SoundProvider'
+import { ThemeToggle, SoundToggle } from '../UI/Toggles'
 import styles from './Navbar.module.css'
 
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Learn', href: '/learn' },
   { label: 'Writing', href: '#writing' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -30,6 +33,10 @@ function Navbar() {
   const placed = useRef(false)
   const pathname = usePathname()
   const router = useRouter()
+  const { play } = useSound()
+
+  // Route links (e.g. /learn) are active when we're on that route.
+  const routeActive = navLinks.find((l) => l.href.startsWith('/') && pathname?.startsWith(l.href))?.href ?? null
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -45,7 +52,7 @@ function Navbar() {
 
   /* Drive the active link: the section currently scrolled into view on the home page. */
   useGSAP(() => {
-    if (pathname !== '/') { setActive(null); return }
+    if (pathname !== '/') { setActive(routeActive); return }
 
     setActive(null)
     // Pass the section elements themselves: useGSAP's scope would otherwise
@@ -106,6 +113,7 @@ function Navbar() {
 
   const handleNavClick = (e, href) => {
     e.preventDefault()
+    play('click')
     setMenuOpen(false)
 
     // Route links navigate normally
@@ -194,13 +202,21 @@ function Navbar() {
               {label}
             </a>
           ))}
+          <span className={styles.tools}>
+            <SoundToggle />
+            <ThemeToggle />
+          </span>
         </nav>
 
-        {/* Mobile hamburger */}
+        {/* Mobile: toggles + hamburger */}
         <div className={styles.mobileRight}>
+          <span className={styles.tools}>
+            <SoundToggle />
+            <ThemeToggle />
+          </span>
           <button
             className={`${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ''}`}
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => { play('pop'); setMenuOpen(!menuOpen) }}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
           >

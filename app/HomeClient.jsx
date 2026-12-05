@@ -7,6 +7,7 @@ import About from "../src/components/About/About";
 import Experience from "../src/components/Experience/Experience";
 import Projects from "../src/components/Projects/Projects";
 import Writing from "../src/components/Writing/Writing";
+import LearnTeaser from "../src/components/Learn/LearnTeaser";
 import Life from "../src/components/Life/Life";
 import Contact from "../src/components/Contact/Contact";
 
@@ -17,7 +18,7 @@ const Architecture = dynamic(() => import("../src/components/Architecture/Archit
   loading: () => <div style={{ minHeight: 1000 }} aria-hidden="true" />,
 });
 
-export default function HomeClient({ hasResume, latestPosts }) {
+export default function HomeClient({ hasResume, latestPosts, latestArticles }) {
   return (
     <>
       <Navbar />
@@ -27,6 +28,7 @@ export default function HomeClient({ hasResume, latestPosts }) {
         <About />
         <Experience />
         <Projects />
+        <LearnTeaser articles={latestArticles} />
         <Writing posts={latestPosts} />
         <Life />
         <Contact hasResume={hasResume} />
