@@ -16,7 +16,7 @@
 /* Frosted glass once the page scrolls.
    https://www.joshwcomeau.com/css/backdrop-filter/ */
 .scrolled {
-  background: hsl(228deg 49% 8% / 0.7);
+  background: var(--color-nav-glass);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom-color: var(--color-border);
@@ -112,6 +112,16 @@
   color: var(--color-accent);
 }
 
+/* Theme + sound toggles */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
 /* Mobile right group (hamburger) */
 .mobileRight {
   display: none;
@@ -202,6 +212,11 @@
 @media (max-width: 768px) {
   .desktopNav {
     display: none;
+  }
+  .tools {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
   }
   .logoFirstName {
     display: none;
