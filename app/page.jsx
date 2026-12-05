@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import HomeClient from "./HomeClient";
 import { getAllPosts } from "../src/lib/posts.server";
+import { getArticleSummaries } from "../src/lib/articles.server";
 
 // Re-render at most once a day so new Medium posts reach the home page.
 export const revalidate = 86400;
@@ -14,5 +15,11 @@ export default async function HomePage() {
     .slice(0, 3)
     .map(({ slug, title, date, source, cover }) => ({ slug, title, date, source, cover }));
 
-  return <HomeClient hasResume={hasResume} latestPosts={latestPosts} />;
+  const latestArticles = getArticleSummaries()
+    .slice(0, 3)
+    .map(({ slug, title, category, categoryLabel, readingTime, cover }) => ({
+      slug, title, category, categoryLabel, readingTime, cover,
+    }));
+
+  return <HomeClient hasResume={hasResume} latestPosts={latestPosts} latestArticles={latestArticles} />;
 }

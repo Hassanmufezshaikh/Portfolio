@@ -4,6 +4,7 @@ date: 2026-04-11
 source: linkedin
 sourceUrl: https://www.linkedin.com/feed/update/urn:li:activity:7448794629665132544/
 tags: [GitHub, Copilot, AI-native development]
+cover: /images/projects/github.png
 ---
 
 Had an amazing experience attending this event and diving deep into how GitHub is redefining the way we build software.

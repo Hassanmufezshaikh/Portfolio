@@ -1,0 +1,156 @@
+---
+title: "Debounce vs throttle: see the difference"
+summary: "Search boxes, scroll handlers and resize listeners can fire hundreds of times a second. Two small functions tame them, and a live visualiser shows exactly how they differ."
+category: javascript
+level: Beginner
+date: 2026-11-20
+tags: [JavaScript, Performance, Events]
+cover: /images/learn/debounce-vs-throttle.webp
+coverCredit:
+  name: "Zan Lazarevic"
+  url: "https://unsplash.com/photos/X_JsI_9Hl7o"
+---
+
+Some events are noisy. Move your mouse across the screen and `pointermove` can fire over a hundred times a second. Type in a search box and `input` fires on every keystroke. If each event triggers expensive work, like a network request or a layout calculation, your app slows down or hammers your API.
+
+**Debounce** and **throttle** are two ways to call a function *less often*. They sound similar but behave very differently.
+
+## See them side by side
+
+Move your pointer (or drag a finger) over the pad. The top row shows every raw event. The other two show what a throttled and a debounced handler, both set to 300 ms, actually let through:
+
+<DebounceDemo />
+
+## Debounce: wait until things calm down
+
+A debounced function only runs after the events **stop** for a given time. Every new event resets the timer.
+
+```js title="debounce.js" {4,5}
+function debounce(fn, wait = 300) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), wait);
+  };
+}
+```
+
+The highlighted lines are the whole trick: cancel the pending call, schedule a new one.
+
+**Use it when you only care about the final value:**
+
+- Search-as-you-type: query the API when the user pauses typing.
+- Auto-saving a form a moment after the last change.
+- Recalculating a layout after the window *finishes* resizing.
+
+```js title="search.js"
+const search = debounce(async (query) => {
+  const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+  render(await res.json());
+}, 300);
+
+input.addEventListener("input", (e) => search(e.target.value));
+```
+
+## Throttle: at most once per interval
+
+A throttled function runs at most once every N milliseconds, no matter how many events arrive. It keeps a steady rhythm while things are happening.
+
+```js title="throttle.js" {5,6}
+function throttle(fn, wait = 300) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last >= wait) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+```
+
+**Use it when you want regular updates during continuous activity:**
+
+- Updating a "scroll progress" bar.
+- Sending a player's position in a multiplayer game.
+- Infinite scroll checks ("am I near the bottom?").
+
+<Callout type="warning" title="The lost last event">
+The simple throttle above runs on the **leading edge** and can miss the final event. If the last position matters (it usually does for scroll or drag), use a version that also schedules one **trailing** call. Libraries like lodash support both: `throttle(fn, 300, { leading: true, trailing: true })`.
+</Callout>
+
+## Quick comparison
+
+| | Debounce | Throttle |
+|---|---|---|
+| Runs | After events stop for `wait` ms | At most once per `wait` ms |
+| During a burst | Never | Regularly |
+| Good for | Search, autosave, resize-end | Scroll, drag, game loops |
+
+## In React
+
+Creating a debounced function inside a component on every render resets its timer each time, so it never fires. Keep one instance with `useMemo` (or `useRef`), and cancel it on unmount:
+
+```jsx title="SearchBox.jsx" {5-8,10}
+import { useEffect, useMemo, useState } from "react";
+
+function SearchBox({ onSearch }) {
+  const [value, setValue] = useState("");
+  const debounced = useMemo(
+    () => debounce((q) => onSearch(q), 300),
+    [onSearch]
+  );
+
+  useEffect(() => () => debounced.cancel?.(), [debounced]);
+
+  return (
+    <input
+      value={value}
+      onChange={(e) => {
+        setValue(e.target.value); // the input stays instant
+        debounced(e.target.value); // the search waits
+      }}
+    />
+  );
+}
+```
+
+Notice the input itself still updates on every keystroke: we only debounce the expensive part.
+
+## Try it
+
+Type quickly in the box and compare how many times each handler runs:
+
+<Playground
+  template="vanilla"
+  height={300}
+  files={{
+    "/index.js": `function debounce(fn, wait) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), wait); };
+}
+function throttle(fn, wait) {
+  let last = 0;
+  return (...a) => { const n = Date.now(); if (n - last >= wait) { last = n; fn(...a); } };
+}
+
+document.getElementById("app").innerHTML = \`
+  <input id="q" placeholder="Type fast…" style="font-size:16px;padding:8px;width:220px" />
+  <p>raw: <b id="raw">0</b> · throttled: <b id="thr">0</b> · debounced: <b id="deb">0</b></p>\`;
+
+const counts = { raw: 0, thr: 0, deb: 0 };
+const bump = (k) => (document.getElementById(k).textContent = ++counts[k]);
+const thr = throttle(() => bump("thr"), 300);
+const deb = debounce(() => bump("deb"), 300);
+
+document.getElementById("q").addEventListener("input", () => {
+  bump("raw"); thr(); deb();
+});`,
+  }}
+/>
+
+## Key takeaways
+
+- **Debounce** waits for silence, then fires once: perfect for search and autosave.
+- **Throttle** fires at a steady maximum rate: perfect for scroll and drag.
+- In React, keep a single debounced/throttled instance across renders.

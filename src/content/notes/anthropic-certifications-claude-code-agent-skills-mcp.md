@@ -4,6 +4,7 @@ date: 2026-04-19
 source: linkedin
 sourceUrl: https://www.linkedin.com/feed/update/urn:li:activity:7451564139761631232/
 tags: [Claude, Anthropic, MCP, AI Agents]
+cover: /images/projects/claude.png
 ---
 
 I'm excited to share that I've completed a series of certifications from Anthropic, focused on the next generation of AI-powered development and intelligent systems.

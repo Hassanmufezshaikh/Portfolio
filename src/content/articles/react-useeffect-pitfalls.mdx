@@ -1,0 +1,162 @@
+---
+title: "useEffect pitfalls and what to use instead"
+summary: "Most bugs I fix in React code start with an effect that shouldn't exist. Five common mistakes, why they happen, and simpler patterns that replace them."
+category: react
+level: Intermediate
+date: 2026-11-18
+tags: [React, Hooks, useEffect]
+cover: /images/learn/react-useeffect-pitfalls.webp
+coverCredit:
+  name: "Juanjo Jaramillo"
+  url: "https://unsplash.com/photos/mZnx9429i94"
+---
+
+`useEffect` is the escape hatch for **synchronising** a component with something outside React: the network, a timer, a browser API, a third-party widget. Trouble starts when we use it for things that aren't outside React at all. Here are the five mistakes I see most often.
+
+## 1. Deriving state in an effect
+
+```jsx title="❌ Before" {3-6}
+function Cart({ items }) {
+  const [total, setTotal] = useState(0);
+  useEffect(() => {
+    setTotal(items.reduce((sum, i) => sum + i.price * i.qty, 0));
+  }, [items]);
+  return <p>Total: {total}</p>;
+}
+```
+
+This renders twice on every change: once with the old total, then again after the effect sets the new one. And it's more code. If a value can be **calculated from props or state, just calculate it during render**:
+
+```jsx title="✅ After" {2}
+function Cart({ items }) {
+  const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+  return <p>Total: {total}</p>;
+}
+```
+
+If the calculation is genuinely expensive (it rarely is), wrap it in `useMemo`.
+
+## 2. Responding to an event in an effect
+
+```jsx title="❌ Before"
+const [submitted, setSubmitted] = useState(false);
+
+useEffect(() => {
+  if (submitted) {
+    sendForm(data);
+    showToast("Sent!");
+  }
+}, [submitted]);
+
+return <button onClick={() => setSubmitted(true)}>Send</button>;
+```
+
+The *user clicking* caused this, so put the logic **in the event handler**:
+
+```jsx title="✅ After"
+async function handleSubmit() {
+  await sendForm(data);
+  showToast("Sent!");
+}
+
+return <button onClick={handleSubmit}>Send</button>;
+```
+
+<Callout type="info" title="A useful question">
+Ask "why does this code run?" If the answer is "because the user did something", it belongs in an event handler. If it's "because the component appeared on screen", an effect may be right.
+</Callout>
+
+## 3. Missing dependencies (and stale values)
+
+```jsx title="❌ Stale" {4}
+useEffect(() => {
+  const id = setInterval(() => {
+    setCount(count + 1); // always uses the count from the first render
+  }, 1000);
+  return () => clearInterval(id);
+}, []);
+```
+
+The interval's callback "remembers" `count` from the first render, so the counter sticks at 1. Silencing the lint rule hides the bug. Use the **updater form** so you don't need `count` at all:
+
+```jsx title="✅ Fixed" {3}
+useEffect(() => {
+  const id = setInterval(() => {
+    setCount((c) => c + 1);
+  }, 1000);
+  return () => clearInterval(id);
+}, []);
+```
+
+## 4. Forgetting cleanup (race conditions)
+
+Fetching in an effect without cleanup causes a subtle bug: type "a", then quickly "ab", and if the "a" request finishes last, you show the wrong results.
+
+```jsx title="✅ Ignore stale responses" {2,6,8}
+useEffect(() => {
+  let ignore = false;
+  fetch(`/api/search?q=${query}`)
+    .then((r) => r.json())
+    .then((data) => {
+      if (!ignore) setResults(data);
+    });
+  return () => { ignore = true; };
+}, [query]);
+```
+
+Even better, use `AbortController` to actually cancel the request. Or let a data library like TanStack Query handle caching, de-duplication and races for you. In Next.js App Router, fetching in a **Server Component** often removes the effect entirely.
+
+## 5. Objects and functions as dependencies
+
+```jsx title="❌ Runs every render"
+const options = { limit: 10 };       // new object every render
+useEffect(() => {
+  load(options);
+}, [options]);                       // so this effect never stops re-running
+```
+
+Each render creates a new object, so the dependency always "changed". Move it inside the effect, depend on the primitive values, or memoise it:
+
+```jsx title="✅ Depend on primitives"
+useEffect(() => {
+  load({ limit });
+}, [limit]);
+```
+
+## See a fix in action
+
+This counter has the stale-closure bug from pitfall 3. Change `setCount(count + 1)` to `setCount((c) => c + 1)` and watch it start counting.
+
+<Playground
+  template="react"
+  height={340}
+  files={{
+    "/App.js": `import { useEffect, useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setCount(count + 1); // 🐛 stale closure: fix me!
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div style={{ fontFamily: "system-ui", padding: 24 }}>
+      <h1>{count}</h1>
+      <p>Should go up every second.</p>
+    </div>
+  );
+}`,
+  }}
+/>
+
+## Key takeaways
+
+- If you can calculate it during render, don't store it in state.
+- User actions go in event handlers, not effects.
+- Don't lie about dependencies; use updater functions and primitives instead.
+- Clean up subscriptions, timers and in-flight requests.
+- Effects are for syncing with the **outside world**. Everything else usually has a simpler home.

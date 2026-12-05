@@ -2,7 +2,7 @@ import { renderCover } from "../../../../src/lib/cover";
 import { getNotes, SOURCE_LABELS } from "../../../../src/lib/posts.server";
 
 /* Cover art for LinkedIn / X notes that have no image of their own,
-   e.g. /covers/notes/learning-agentic-ai-by-building-projects. Prerendered at build time. */
+   e.g. /covers/notes/<note-slug>. Prerendered at build time. */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

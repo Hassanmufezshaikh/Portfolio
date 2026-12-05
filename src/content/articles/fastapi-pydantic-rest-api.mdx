@@ -1,0 +1,176 @@
+---
+title: "Build a typed REST API with FastAPI and Pydantic"
+summary: "Go from zero to a validated CRUD API with automatic docs. Includes a Pydantic validation playground that runs real Python in your browser."
+category: python
+level: Beginner
+date: 2026-11-14
+tags: [Python, FastAPI, Pydantic, REST API]
+cover: /images/learn/fastapi-pydantic-rest-api.webp
+coverCredit:
+  name: "Daniil Komov"
+  url: "https://unsplash.com/photos/QkYZsgJt9Rg"
+---
+
+FastAPI is my default for Python back ends. You describe your data with **type hints**, and FastAPI uses them to validate requests, serialise responses and generate interactive API docs. Less glue code, fewer bugs.
+
+## Install and run
+
+```bash title="terminal"
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install "fastapi[standard]"
+```
+
+The smallest possible app:
+
+```python title="main.py"
+from fastapi import FastAPI
+
+app = FastAPI(title="Tasks API")
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+```
+
+```bash title="terminal"
+fastapi dev main.py
+```
+
+Open `http://127.0.0.1:8000/docs` and you'll see interactive Swagger docs, generated from your code.
+
+## Describe your data with Pydantic
+
+A **Pydantic model** is a class with typed fields. It's the contract for what your API accepts and returns:
+
+```python title="models.py" {5-7,10}
+from pydantic import BaseModel, Field
+
+class TaskIn(BaseModel):
+    """What a client sends to create a task."""
+    title: str = Field(min_length=1, max_length=120)
+    priority: int = Field(default=3, ge=1, le=5)
+    tags: list[str] = []
+
+class Task(TaskIn):
+    id: int
+    done: bool = False
+```
+
+`Field(...)` adds rules: titles must be 1–120 characters, priority must be between 1 and 5. `Task` extends `TaskIn` and adds the server-side fields.
+
+## Try the validation yourself
+
+This is real Python running in your browser. Press **Run**, then try breaking the data: make the title empty, set priority to 9, or put a number in `tags`.
+
+<PythonRunner
+  title="validation.py"
+  code={`from pydantic import BaseModel, Field, ValidationError
+
+class TaskIn(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+    priority: int = Field(default=3, ge=1, le=5)
+    tags: list[str] = []
+
+good = {"title": "Write the FastAPI article", "priority": "2", "tags": ["python"]}
+bad = {"title": "", "priority": 9}
+
+task = TaskIn(**good)
+print("✅ valid:", task)
+print("   priority is an int now:", task.priority, type(task.priority).__name__)
+
+try:
+    TaskIn(**bad)
+except ValidationError as err:
+    print("\\n❌ invalid, errors:")
+    for e in err.errors():
+        print(f"  - {e['loc'][0]}: {e['msg']}")
+`}
+/>
+
+Notice that `"2"` (a string) became the integer `2`. Pydantic **coerces** compatible types and rejects the rest with clear, structured errors. FastAPI turns those errors into a `422` response automatically.
+
+## A CRUD API in about 40 lines
+
+```python title="main.py" {8,13,21,27,33}
+from fastapi import FastAPI, HTTPException, status
+from models import Task, TaskIn
+
+app = FastAPI(title="Tasks API")
+db: dict[int, Task] = {}          # in-memory "database" for the demo
+next_id = 1
+
+@app.get("/tasks", response_model=list[Task])
+def list_tasks(done: bool | None = None):
+    tasks = db.values()
+    return [t for t in tasks if done is None or t.done == done]
+
+@app.post("/tasks", response_model=Task, status_code=status.HTTP_201_CREATED)
+def create_task(body: TaskIn):
+    global next_id
+    task = Task(id=next_id, **body.model_dump())
+    db[next_id] = task
+    next_id += 1
+    return task
+
+@app.get("/tasks/{task_id}", response_model=Task)
+def get_task(task_id: int):
+    if task_id not in db:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return db[task_id]
+
+@app.patch("/tasks/{task_id}/done", response_model=Task)
+def complete_task(task_id: int):
+    task = get_task(task_id)
+    task.done = True
+    return task
+
+@app.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_task(task_id: int):
+    db.pop(task_id, None)
+```
+
+A few things FastAPI does for you here:
+
+- `body: TaskIn` reads the JSON body and validates it. Bad input never reaches your function.
+- `task_id: int` in the path is converted and validated too: `/tasks/abc` returns a 422.
+- `done: bool | None = None` becomes an optional query parameter: `/tasks?done=true`.
+- `response_model` filters and documents the response shape.
+
+<Callout type="warning" title="Don't ship the in-memory dict">
+The `db` dict resets on every restart and isn't safe across multiple workers. For a real app, use a database (PostgreSQL with SQLModel or SQLAlchemy, or MongoDB with Beanie).
+</Callout>
+
+## Calling it from a React front end
+
+```js title="api.js"
+export async function createTask(title, priority = 3) {
+  const res = await fetch("http://127.0.0.1:8000/tasks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, priority }),
+  });
+  if (!res.ok) throw new Error((await res.json()).detail?.[0]?.msg ?? "Request failed");
+  return res.json();
+}
+```
+
+During development you'll need to allow your front end's origin with `CORSMiddleware`:
+
+```python title="main.py"
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+```
+
+## Key takeaways
+
+- Type hints + Pydantic models = validation, serialisation and docs for free.
+- `Field()` constraints keep bad data out at the door.
+- Path, query and body parameters are all declared as function arguments.
+- Visit `/docs` to explore and test your API interactively.

@@ -1,0 +1,170 @@
+---
+title: "A light/dark theme with CSS variables (and no flash)"
+summary: "Build a theme toggle the way this site does it: colour tokens in CSS custom properties, a data-theme attribute, a saved preference, and a tiny script that prevents the flash of the wrong theme."
+category: css
+level: Intermediate
+date: 2026-11-26
+tags: [CSS, Custom Properties, Dark mode, Next.js]
+cover: /images/learn/dark-mode-css-variables.webp
+coverCredit:
+  name: "Joel Henry"
+  url: "https://unsplash.com/photos/pdIwPL3HU2s"
+---
+
+Try the sun/moon button in the top-right of this page. The whole site flips instantly, the choice is remembered on your next visit, and on a hard refresh there's no flash of the wrong colours. Here's how it works, piece by piece.
+
+## Step 1: name your colours, not their values
+
+The biggest mistake with dark mode is sprinkling hex codes through your components. Instead, define **semantic tokens** once, describing what a colour is *for*:
+
+```css title="global.css"
+:root {
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-text: #14161c;
+  --color-muted: #575d6c;
+  --color-border: #e3e0ee;
+  --color-accent: hsl(248 72% 52%);
+}
+```
+
+Components only ever use the tokens:
+
+```css title="card.css"
+.card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+```
+
+## Step 2: override the tokens for dark mode
+
+Because custom properties cascade, a dark theme is just a second set of values on a selector:
+
+```css title="global.css" {1}
+[data-theme="dark"] {
+  --color-bg: #0b1020;
+  --color-surface: #121a33;
+  --color-text: #e8ecf8;
+  --color-muted: #97a3c4;
+  --color-border: #26315c;
+  --color-accent: hsl(190 95% 72%);
+}
+```
+
+Set `data-theme="dark"` on `<html>` and every component updates. No component code changes at all.
+
+<Callout type="psst" title="Why an attribute and not a class?">
+Either works. An attribute reads nicely (`data-theme="dark"`), can hold more than two values later ("sepia", "high-contrast"), and plays well with `[data-theme]` selectors in CSS modules.
+</Callout>
+
+Note that dark mode is not "invert everything". Dark backgrounds need **lighter, more saturated accents** to keep contrast, and shadows need to be darker and tighter. Check contrast for both themes: aim for at least 4.5:1 for body text.
+
+## Step 3: remember the choice
+
+The toggle sets the attribute and saves the choice:
+
+```js title="toggle.js"
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+}
+
+button.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  setTheme(current === "dark" ? "light" : "dark");
+});
+```
+
+## Step 4: kill the flash
+
+Here's the catch. If you read `localStorage` inside a React effect, the page first renders with the default theme, *then* your code runs and switches it. Dark-mode users get a white flash on every load.
+
+The fix is a tiny, blocking script in `<head>` that runs **before the first paint**:
+
+```html title="index.html" {4-9}
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+</html>
+```
+
+In Next.js App Router, render it in your root layout with `dangerouslySetInnerHTML`, and add `suppressHydrationWarning` to `<html>`, because the server can't know which theme the browser will pick:
+
+```jsx title="app/layout.jsx"
+const themeInit = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}})();`;
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+## Step 5: a smooth (but not janky) switch
+
+You might be tempted to add `transition: background 300ms` to everything. Then every border, shadow and icon animates on its own schedule and the switch looks messy. A cleaner approach: freeze transitions for one frame while switching.
+
+```js
+root.classList.add("theme-switching");   /* * { transition: none !important } */
+root.dataset.theme = next;
+requestAnimationFrame(() =>
+  requestAnimationFrame(() => root.classList.remove("theme-switching"))
+);
+```
+
+## Build one yourself
+
+<Playground
+  template="vanilla"
+  height={360}
+  files={{
+    "/index.js": `import "./styles.css";
+
+const root = document.documentElement;
+root.dataset.theme = localStorage.getItem("demo-theme") || "light";
+
+document.getElementById("app").innerHTML = \`
+  <div class="card">
+    <h2>Hello, theme!</h2>
+    <p>Click the button, then reload the preview. Your choice sticks.</p>
+    <button id="toggle">Toggle theme</button>
+  </div>\`;
+
+document.getElementById("toggle").addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  localStorage.setItem("demo-theme", next);
+});`,
+    "/styles.css": `:root {
+  --bg: #fbfaf7; --surface: #fff; --text: #14161c; --accent: #4f46e5;
+}
+[data-theme="dark"] {
+  --bg: #0b1020; --surface: #121a33; --text: #e8ecf8; --accent: #67e8f9;
+}
+body { margin: 0; padding: 24px; font-family: system-ui; background: var(--bg); color: var(--text); }
+.card { background: var(--surface); padding: 20px; border-radius: 14px; }
+button { background: var(--accent); color: var(--bg); border: 0; padding: 10px 16px; border-radius: 10px; font-weight: 700; }`,
+  }}
+/>
+
+## Key takeaways
+
+- Use semantic colour tokens; components never hard-code colours.
+- A theme is just another set of token values under `[data-theme="dark"]`.
+- Save the choice in `localStorage`, and apply it with a blocking script in `<head>` to avoid the flash.
+- Check contrast separately for each theme.

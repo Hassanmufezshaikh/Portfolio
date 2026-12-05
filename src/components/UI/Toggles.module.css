@@ -1,0 +1,68 @@
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), transform 250ms var(--ease-spring);
+}
+
+.iconBtn:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.iconBtn:active {
+  transform: scale(0.92);
+  transition-duration: 60ms;
+}
+
+/* Sun → moon morph */
+.sunMoon .core {
+  transform-origin: center;
+  transition: transform 500ms var(--ease-spring);
+}
+.sunMoon .bite {
+  transition: cx 500ms var(--ease-out), cy 500ms var(--ease-out);
+}
+.sunMoon .rays {
+  transform-origin: center;
+  transition: transform 500ms var(--ease-spring), opacity 300ms ease;
+}
+
+.dark .sunMoon .core {
+  transform: scale(1.65);
+}
+.dark .sunMoon .bite {
+  cx: 17;
+  cy: 8;
+}
+.dark .sunMoon .rays {
+  transform: rotate(45deg) scale(0.4);
+  opacity: 0;
+}
+
+/* Speaker */
+.waves,
+.cross {
+  transition: opacity 200ms ease, transform 300ms var(--ease-spring);
+  transform-origin: 18px 12px;
+}
+.cross {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.muted .waves {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.muted .cross {
+  opacity: 1;
+  transform: scale(1);
+}
+.muted {
+  color: var(--color-muted);
+}

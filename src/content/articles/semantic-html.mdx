@@ -1,0 +1,152 @@
+---
+title: "Semantic HTML that screen readers actually understand"
+summary: "A div with an onClick looks like a button but isn't one. Learn which elements give you keyboard support, accessibility and SEO for free."
+category: html
+level: Beginner
+date: 2026-11-24
+tags: [HTML, Accessibility, SEO]
+cover: /images/learn/semantic-html.webp
+coverCredit:
+  name: "Florian Olivo"
+  url: "https://unsplash.com/photos/4hbJ-eymZ1o"
+---
+
+You can build almost any UI with nothing but `<div>` and `<span>` plus some CSS. It'll even look right. But a big part of your audience doesn't *look* at your page: screen readers, search engines, browser reader modes and keyboard users all rely on what your HTML **means**.
+
+## The div button problem
+
+Here's a "button" I've seen in real codebases:
+
+```html
+<div class="btn" onclick="save()">Save</div>
+```
+
+It looks fine and works with a mouse. But:
+
+- You can't reach it with **Tab**, so keyboard users can't use it at all.
+- **Enter** and **Space** do nothing.
+- A screen reader announces it as plain text, "Save", not "Save, button".
+
+Fixing all three by hand needs `tabindex="0"`, `role="button"` and a keydown handler. Or you could just write:
+
+```html
+<button type="button" onclick="save()">Save</button>
+```
+
+Focusable, keyboard-operable and announced correctly, for free. That's the whole argument for semantic HTML in one example.
+
+<Callout type="info" title="Links vs buttons">
+A simple test: if it **goes somewhere** (changes the URL), it's an `<a href>`. If it **does something** on this page (opens a menu, submits, toggles), it's a `<button>`.
+</Callout>
+
+## Landmarks: a map of your page
+
+Screen reader users often jump around a page by **landmarks**, much like you'd scan a newspaper by its sections. Landmarks come from these elements:
+
+```html title="layout.html" {1,2,6,7,14,17}
+<header>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/learn">Learn</a>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Semantic HTML</h1>
+    <p>…</p>
+  </article>
+  <aside aria-label="Related lessons">…</aside>
+</main>
+<footer>
+  <p>© 2026</p>
+</footer>
+```
+
+- `<header>` and `<footer>` at the top level become the banner and content info.
+- `<nav>` is navigation. If you have more than one, label them (`aria-label`).
+- `<main>` holds the unique content of the page. Use it once.
+- `<article>` is self-contained content (a post, a card that makes sense on its own).
+- `<aside>` is related but secondary.
+
+## Headings are an outline, not font sizes
+
+Headings (`h1`–`h6`) build an outline that assistive tech uses for navigation. Pick the level by **structure**, then style it however you like with CSS.
+
+```html
+<!-- ❌ Chosen for looks -->
+<h1>My blog</h1>
+<h4>Latest post</h4>   <!-- skips h2, h3 -->
+
+<!-- ✅ Chosen for structure -->
+<h1>My blog</h1>
+<h2>Latest post</h2>
+<h3>Comments</h3>
+```
+
+Usually: one `h1` per page, then don't skip levels going down.
+
+## Forms: always label your inputs
+
+A placeholder is not a label: it disappears when you type and many screen readers don't announce it reliably.
+
+```html title="form.html" {2,6}
+<form>
+  <label for="email">Email</label>
+  <input id="email" type="email" autocomplete="email" required />
+
+  <fieldset>
+    <legend>Notify me about</legend>
+    <label><input type="checkbox" name="topics" value="css" /> CSS</label>
+    <label><input type="checkbox" name="topics" value="python" /> Python</label>
+  </fieldset>
+
+  <button type="submit">Subscribe</button>
+</form>
+```
+
+Bonus: clicking a `<label>` focuses its input, which gives a bigger tap target on phones. And `type="email"` gets you the right mobile keyboard plus built-in validation.
+
+## Compare them side by side
+
+The left card is all divs. The right card is semantic. Try tabbing through the preview with your keyboard: only the right one's button is reachable.
+
+<Playground
+  template="static"
+  height={360}
+  files={{
+    "/index.html": `<link rel="stylesheet" href="/styles.css" />
+<div class="row">
+  <!-- Div soup -->
+  <div class="card">
+    <div class="title">Div soup</div>
+    <div class="text">Looks fine, but has no meaning.</div>
+    <div class="btn" onclick="alert('clicked')">Read more</div>
+  </div>
+
+  <!-- Semantic -->
+  <article class="card">
+    <h2 class="title">Semantic</h2>
+    <p class="text">Same look, real structure.</p>
+    <button class="btn" onclick="alert('clicked')">Read more</button>
+  </article>
+</div>`,
+    "/styles.css": `body { font-family: system-ui; padding: 24px; background: #fbfaf7; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.card { background: white; border: 1px solid #e3e0ee; border-radius: 14px; padding: 18px; width: 220px; }
+.title { font-size: 1.2rem; font-weight: 700; margin: 0 0 6px; }
+.text { margin: 0 0 14px; color: #575d6c; }
+.btn { font: inherit; display: inline-block; background: #4f46e5; color: white; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.btn:focus-visible { outline: 3px solid #f472b6; outline-offset: 3px; }`,
+  }}
+/>
+
+## A quick checklist
+
+- Interactive things are `<button>` or `<a href>`, never a clickable `<div>`.
+- One `<main>`, plus `<header>`, `<nav>`, `<footer>` where they apply.
+- Headings follow structure, no skipped levels.
+- Every input has a `<label>`; related checkboxes sit in a `<fieldset>` with a `<legend>`.
+- Images have `alt` text (or `alt=""` if they're purely decorative).
+- Test with only the keyboard: can you reach and use everything?
+
+Semantic HTML is the cheapest accessibility and SEO win you'll ever get: it's mostly just choosing the right tag.

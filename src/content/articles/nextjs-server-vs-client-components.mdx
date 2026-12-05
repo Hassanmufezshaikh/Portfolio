@@ -1,0 +1,147 @@
+---
+title: "Server vs Client Components in the Next.js App Router"
+summary: "What actually runs where, when you need 'use client', and how to keep most of your app on the server without losing interactivity."
+category: react
+level: Intermediate
+date: 2026-11-16
+tags: [Next.js, React, Server Components, Performance]
+cover: /images/learn/nextjs-server-vs-client-components.webp
+coverCredit:
+  name: "Domaintechnik"
+  url: "https://unsplash.com/photos/VHmBX7FnXw0"
+---
+
+In the Next.js App Router, every component is a **Server Component** unless you say otherwise. That single default changes how you structure an app. This site is built this way, so I'll use real examples from it.
+
+## The mental model
+
+- **Server Components** run only on the server (at build time or per request). Their code is never sent to the browser. They can read files, query a database or call an API directly, and they send back rendered output.
+- **Client Components** are the React you already know. They're rendered on the server for the first HTML, then their JavaScript is sent to the browser and **hydrated**, so they can use state, effects and event handlers.
+
+<Callout type="info" title="'use client' is a boundary, not a label">
+`"use client"` at the top of a file marks the **entry point** into client code. That file and everything it imports becomes part of the client bundle. You don't need it on every interactive file, only where the server tree hands over to the client.
+</Callout>
+
+## A Server Component that reads files
+
+The list of lessons on `/learn` is read from the file system. There's no API route, no loading spinner and no client-side fetch:
+
+```jsx title="app/learn/page.jsx" {1,4}
+import { getArticleSummaries } from "@/lib/articles.server";
+
+export default function LearnPage() {
+  const articles = getArticleSummaries(); // runs on the server, reads .mdx files
+  return <LearnList articles={articles} />;
+}
+```
+
+Because this runs at build time, the page is static HTML. The `fs` module and the MDX tooling never reach your visitors' browsers.
+
+## A Client Component for interactivity
+
+The category filter needs state and click handlers, so it's a Client Component:
+
+```jsx title="components/LearnList.jsx" {1,4}
+"use client";
+
+export default function LearnList({ articles }) {
+  const [filter, setFilter] = useState("all");
+  const shown = filter === "all" ? articles : articles.filter((a) => a.category === filter);
+  return (
+    <>
+      <button onClick={() => setFilter("css")}>CSS</button>
+      {shown.map((a) => <Card key={a.slug} {...a} />)}
+    </>
+  );
+}
+```
+
+The server passes `articles` down as **props**. Props that cross the boundary must be serialisable: plain objects, arrays, strings, numbers, dates as strings. Not functions or class instances.
+
+## When do you need "use client"?
+
+Add it when a component needs any of these:
+
+- State or effects: `useState`, `useReducer`, `useEffect`
+- Event handlers: `onClick`, `onChange`, `onSubmit`
+- Browser-only APIs: `window`, `localStorage`, `IntersectionObserver`
+- Context providers and consumers that use client hooks
+
+Otherwise, leave it out and the component stays on the server.
+
+## Push the boundary down
+
+The most common mistake is putting `"use client"` at the top of a whole page because one button needs a click handler. That ships the entire page's code to the browser.
+
+```jsx title="❌ Whole page on the client"
+"use client";
+
+export default function ArticlePage({ article }) {
+  return (
+    <article>
+      <h1>{article.title}</h1>
+      <Body content={article.content} />  {/* heavy markdown + syntax highlighting */}
+      <LikeButton />                      {/* the only interactive bit */}
+    </article>
+  );
+}
+```
+
+Instead, keep the page on the server and make only the small interactive piece a Client Component:
+
+```jsx title="✅ Only the button on the client" {7}
+// No "use client": this is a Server Component
+export default function ArticlePage({ article }) {
+  return (
+    <article>
+      <h1>{article.title}</h1>
+      <Body content={article.content} />  {/* rendered to HTML on the server */}
+      <LikeButton slug={article.slug} />   {/* "use client" lives in this file */}
+    </article>
+  );
+}
+```
+
+On this site that's exactly how articles work: Markdown parsing and syntax highlighting (Shiki) run at build time, so the code blocks you're reading arrived as plain HTML. Only the copy buttons, the like heart and the table of contents are client code.
+
+## Passing Server Components into Client Components
+
+A Client Component can't *import* a Server Component, but it can **render one passed as children**:
+
+```jsx title="Tabs.jsx (client)"
+"use client";
+export function Tabs({ children }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div>
+      <button onClick={() => setOpen(!open)}>Toggle</button>
+      {open && children}
+    </div>
+  );
+}
+```
+
+```jsx title="page.jsx (server)"
+<Tabs>
+  <ServerRenderedChart /> {/* still rendered on the server */}
+</Tabs>
+```
+
+This "children slot" pattern lets you wrap server-rendered content in interactive shells.
+
+## Quick reference
+
+| Need | Component type |
+|---|---|
+| Read files, DB, secrets, server-only APIs | Server |
+| Large dependencies (markdown, syntax highlighting, date libraries) | Server |
+| `useState`, `useEffect`, event handlers | Client |
+| `window`, `localStorage`, browser APIs | Client |
+| Static content and layout | Server |
+
+## Key takeaways
+
+- Components are Server Components by default; `"use client"` marks the boundary into client code.
+- Keep data loading and heavy libraries on the server.
+- Push `"use client"` down to the smallest interactive leaf.
+- Pass server-rendered content into client wrappers as `children`.

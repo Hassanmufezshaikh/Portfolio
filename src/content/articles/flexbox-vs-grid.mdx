@@ -1,0 +1,158 @@
+---
+title: "Flexbox vs Grid: picking the right layout tool"
+summary: "Both lay things out in rows and columns, so which one do you reach for? A practical rule of thumb, with a live demo you can poke at."
+category: css
+level: Beginner
+date: 2026-11-30
+tags: [CSS, Flexbox, Grid, Layout]
+cover: /images/learn/flexbox-vs-grid.webp
+coverCredit:
+  name: "Vitalii Abakumov"
+  url: "https://unsplash.com/photos/Jz6ol2vASgw"
+---
+
+Every few months someone asks me "should I use Flexbox or Grid for this?" The honest answer is that they overlap a lot, but they think about layout in opposite directions. Once that clicks, the choice is usually obvious.
+
+## The one-line rule
+
+**Flexbox is content-out. Grid is layout-in.**
+
+- With **Flexbox**, the items decide how big they are, and the container distributes leftover space between them along one axis.
+- With **Grid**, the container draws the tracks first (rows and columns), and items are placed into them.
+
+If you're thinking "these things should sit next to each other and share the space," that's Flexbox. If you're thinking "this page has a 3-column structure and things go in the cells," that's Grid.
+
+## See it for yourself
+
+Same five cards, same container. Flip between the two algorithms and play with the options:
+
+<FlexGridDemo />
+
+Notice what happens with Flexbox and `flex-wrap`: each row is laid out on its own, so the long card on row one doesn't affect the widths on row two. That's why "grids" built with Flexbox never quite line up. Grid, on the other hand, keeps every column the same width no matter what's inside.
+
+## Flexbox in practice
+
+Flexbox shines for one-dimensional components: navbars, button groups, a row of tags, a card's header with a title on the left and an icon on the right.
+
+```css title="navbar.css" {3,4}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+```
+
+Two lines do all the work: `align-items` centres everything vertically, `justify-content` pushes the logo and links apart. Add or remove a link and nothing needs to change.
+
+A classic Flexbox trick is the "push" pattern: give one item `margin-left: auto` and it soaks up all free space, shoving everything after it to the end.
+
+```css
+.navbar .login {
+  margin-left: auto; /* everything after this hugs the right edge */
+}
+```
+
+<Callout type="psst" title="psst: use gap, not margins">
+`gap` works in Flexbox in every modern browser. It only adds space *between* items, so you never have to undo a margin on the last child again.
+</Callout>
+
+## Grid in practice
+
+Grid is for two-dimensional layouts where rows **and** columns matter: page shells, card galleries, dashboards, forms with aligned labels.
+
+```css title="gallery.css" {3}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+```
+
+That single highlighted line is one of the most useful in CSS. It says "make as many columns as fit, each at least 240px wide, then stretch them equally to fill the row." It's responsive without a single media query.
+
+Grid also lets you name areas, which makes page layouts read like a sketch:
+
+```css title="page.css"
+.page {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100dvh;
+}
+.page > header { grid-area: header; }
+.page > aside  { grid-area: sidebar; }
+.page > main   { grid-area: main; }
+.page > footer { grid-area: footer; }
+```
+
+## They work best together
+
+You don't pick one for the whole site. A typical page uses Grid for the overall shell and the card gallery, and Flexbox inside each card for the row of tags or the footer with a button pushed to the right.
+
+| Situation | Reach for |
+|---|---|
+| Items in a single row or column | Flexbox |
+| Content should decide the size | Flexbox |
+| Rows and columns must line up | Grid |
+| Page shell / dashboard | Grid |
+| Responsive card gallery | Grid (`auto-fill` + `minmax`) |
+| Centre one thing in a box | Either (`place-items: center` on Grid is shortest) |
+
+## Try it
+
+Here's a small layout using both. Edit the CSS: try changing `minmax(160px, 1fr)` to `minmax(220px, 1fr)` and watch the gallery reflow.
+
+<Playground
+  template="static"
+  height={340}
+  files={{
+    "/index.html": `<link rel="stylesheet" href="/styles.css" />
+<main class="gallery">
+  <article class="card"><h2>Grid</h2><footer><span>CSS</span><button>Read</button></footer></article>
+  <article class="card"><h2>Flexbox</h2><footer><span>CSS</span><button>Read</button></footer></article>
+  <article class="card"><h2>Both!</h2><footer><span>CSS</span><button>Read</button></footer></article>
+  <article class="card"><h2>Gap</h2><footer><span>CSS</span><button>Read</button></footer></article>
+</main>`,
+    "/styles.css": `body { font-family: system-ui; padding: 16px; background: #fbfaf7; }
+
+/* Grid: the outer gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e3e0ee;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;            /* Flexbox: inside each card */
+  flex-direction: column;
+  min-height: 140px;
+}
+
+.card footer {
+  margin-top: auto;         /* push the footer to the bottom */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button {
+  background: #4f46e5; color: white;
+  border: 0; border-radius: 8px; padding: 6px 12px;
+}`,
+  }}
+/>
+
+## Key takeaways
+
+- Flexbox: one axis, content decides size, great for components.
+- Grid: two axes, the container decides tracks, great for layouts and galleries.
+- Use `gap` everywhere, and don't be afraid to nest one inside the other.

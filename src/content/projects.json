@@ -72,41 +72,6 @@
       ],
       "image": "/images/projects/enterprise-lms.webp",
       "links": []
-    },
-    {
-      "name": "Bank Modern App",
-      "category": "Frontend",
-      "year": "2024",
-      "description": "Responsive fintech landing page built with React and a utility-first design system.",
-      "stack": [
-        "React",
-        "Tailwind CSS",
-        "Vite"
-      ],
-      "image": "/covers/projects/bank-modern-app",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/Hassanmufezshaikh/bank-modern-app"
-        }
-      ]
-    },
-    {
-      "name": "GPT-3 Website",
-      "category": "Frontend",
-      "year": "2024",
-      "description": "Marketing site UI for an AI product, built from a Figma design in React.",
-      "stack": [
-        "React",
-        "CSS"
-      ],
-      "image": "/covers/projects/gpt-3-website",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/Hassanmufezshaikh/GPT-3-WEBSITE"
-        }
-      ]
     }
   ]
 }

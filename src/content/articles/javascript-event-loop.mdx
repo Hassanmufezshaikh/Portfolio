@@ -1,0 +1,131 @@
+---
+title: "The JavaScript event loop, explained with tiny examples"
+summary: "Why does setTimeout(fn, 0) run after a promise? Step through the call stack, microtasks and tasks one line at a time."
+category: javascript
+level: Intermediate
+date: 2026-11-22
+tags: [JavaScript, Async, Promises, Event loop]
+cover: /images/learn/javascript-event-loop.webp
+coverCredit:
+  name: "Bernd Dittrich"
+  url: "https://unsplash.com/photos/gNfWMNwyV6A"
+---
+
+Here's a classic interview question. What does this print?
+
+```js title="quiz.js"
+console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");
+```
+
+If you said **A, D, C, B**, you already have a good feel for the event loop. If you're not sure *why* C beats B even though the timeout is 0 ms, this article is for you.
+
+## One thread, three places for work
+
+JavaScript in the browser runs your code on **one main thread**. To juggle timers, network responses and clicks without freezing, the runtime keeps work in three places:
+
+1. **The call stack**: the functions running right now. Synchronous code runs here, top to bottom, until the stack is empty.
+2. **The microtask queue**: promise callbacks (`.then`, `await` continuations) and `queueMicrotask`.
+3. **The task queue** (sometimes called the macrotask queue): `setTimeout`, `setInterval`, DOM events, messages.
+
+And the rule that ties them together:
+
+<Callout type="success" title="The event loop rule">
+When the call stack is empty, run **every** microtask (including any new ones they add). Only then take **one** task from the task queue. Repeat.
+</Callout>
+
+## Step through it
+
+Click **Next** to run the quiz program one step at a time and watch where each callback goes:
+
+<EventLoopDemo />
+
+The key moment is step 6: the script has finished, and both queues have something waiting. Microtasks always go first, so C prints before B.
+
+## Why does it matter?
+
+### 1. `setTimeout(fn, 0)` isn't "run now"
+
+It means "run after the current script, after all microtasks, and after any tasks already queued". It's a way to yield, not an instant callback. Browsers also clamp nested timers to about 4 ms.
+
+### 2. Microtasks can starve the page
+
+Because the microtask queue is drained **completely**, a microtask that keeps queueing more microtasks never lets the browser render or handle clicks:
+
+```js title="dont-do-this.js"
+function forever() {
+  Promise.resolve().then(forever); // the page freezes
+}
+forever();
+```
+
+The same loop with `setTimeout` would let the browser breathe between iterations, because each one is a separate task.
+
+### 3. `await` is a microtask in disguise
+
+Everything after an `await` is scheduled as a microtask once the awaited promise settles:
+
+```js title="await.js" {3}
+async function main() {
+  console.log("1");
+  await null;            // the rest of main() becomes a microtask
+  console.log("3");
+}
+
+main();
+console.log("2");
+// 1, 2, 3
+```
+
+## Rendering fits in between tasks
+
+The browser usually renders (style, layout, paint) **between tasks**, roughly every 16 ms at 60 Hz. That's why long synchronous loops make a page feel frozen: no task finishes, so there's no chance to paint.
+
+If you need to run code just before the next frame, for example an animation, use `requestAnimationFrame`:
+
+```js
+function tick(time) {
+  box.style.transform = `translateX(${Math.sin(time / 300) * 100}px)`;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+```
+
+## Test yourself
+
+Predict the output, then press the console button in the preview to check.
+
+<Playground
+  template="vanilla"
+  height={300}
+  showConsole
+  files={{
+    "/index.js": `console.log("1: sync");
+
+setTimeout(() => console.log("2: timeout"), 0);
+
+queueMicrotask(() => console.log("3: microtask"));
+
+Promise.resolve()
+  .then(() => console.log("4: then #1"))
+  .then(() => console.log("5: then #2"));
+
+(async () => {
+  console.log("6: async start");
+  await null;
+  console.log("7: after await");
+})();
+
+console.log("8: sync end");
+// Expected: 1, 6, 8, 3, 4, 7, 5, 2`,
+  }}
+/>
+
+## Key takeaways
+
+- Synchronous code runs to completion first.
+- Then **all** microtasks (promises, `await`, `queueMicrotask`) run.
+- Then **one** task (timers, events) runs, then microtasks again, and so on.
+- Long synchronous work blocks rendering; break it up or move it to a Web Worker.

@@ -6,22 +6,84 @@
     "Before that I spent two years at Future Education, where I built React apps, managed the rollout of an LMS to 10,000+ tablets and integrated 40+ REST APIs. Outside work I build my own products, like Supariwale, a trading platform for areca nut traders."
   ],
   "highlights": [
-    { "value": "3+", "label": "years shipping production code" },
-    { "value": "10k+", "label": "tablets running an LMS I rolled out" },
-    { "value": "40+", "label": "REST APIs integrated" },
-    { "value": "60%", "label": "fewer fetch-related failures" }
+    {
+      "value": "3+",
+      "label": "years shipping production code"
+    },
+    {
+      "value": "10k+",
+      "label": "tablets running an LMS I rolled out"
+    },
+    {
+      "value": "40+",
+      "label": "REST APIs integrated"
+    },
+    {
+      "value": "60%",
+      "label": "fewer fetch-related failures"
+    }
   ],
   "skillsLabel": "Tools & Skills",
   "skillGroups": [
-    { "name": "Frontend", "items": ["React", "Next.js", "TypeScript", "JavaScript", "Angular", "Tailwind CSS", "Shadcn/UI"] },
-    { "name": "Backend", "items": ["Python", "FastAPI", "Pydantic", "Node.js", "REST APIs"] },
-    { "name": "AI", "items": ["Google ADK", "Gemini", "MCP", "Multi-agent systems", "RAG", "LangChain"] },
-    { "name": "Data", "items": ["MongoDB", "MySQL"] },
-    { "name": "DevOps", "items": ["Docker", "Kubernetes", "Azure", "AWS S3 + CloudFront", "CI/CD", "Git"] }
+    {
+      "name": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "Angular",
+        "Tailwind CSS",
+        "Shadcn/UI"
+      ]
+    },
+    {
+      "name": "Backend",
+      "items": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Node.js",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "AI",
+      "items": [
+        "Google ADK",
+        "Gemini",
+        "MCP",
+        "Multi-agent systems",
+        "RAG",
+        "LangChain"
+      ]
+    },
+    {
+      "name": "Data",
+      "items": [
+        "MongoDB",
+        "MySQL"
+      ]
+    },
+    {
+      "name": "DevOps",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "Azure",
+        "AWS S3 + CloudFront",
+        "CI/CD",
+        "Git"
+      ]
+    }
   ],
   "education": {
     "degree": "B.E. Computer Science & Engineering",
     "school": "Sahyadri College of Engineering & Management (VTU)",
     "years": "2018 – 2022"
+  },
+  "photo": {
+    "src": "/images/profile.webp",
+    "alt": "Portrait of Hassan Mufez Shaikh"
   }
 }

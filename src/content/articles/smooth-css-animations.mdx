@@ -1,0 +1,178 @@
+---
+title: "Smooth UI animations with transform and transition"
+summary: "Why some animations stutter and others glide, which properties are cheap to animate, and how to respect people who prefer less motion."
+category: css
+level: Beginner
+date: 2026-11-28
+tags: [CSS, Animation, Performance, Accessibility]
+cover: /images/learn/smooth-css-animations.webp
+coverCredit:
+  name: "Zac Ong"
+  url: "https://unsplash.com/photos/afybtLpD2Ok"
+---
+
+A good hover effect feels like the interface is alive. A bad one feels like the page is buffering. The difference usually isn't the design: it's **which CSS properties you animate**.
+
+## What the browser does every frame
+
+To draw a frame, the browser runs roughly three stages:
+
+1. **Layout**: work out the size and position of every box.
+2. **Paint**: fill in the pixels (text, colours, shadows) for each layer.
+3. **Composite**: stack the painted layers on screen, often on the GPU.
+
+If you animate `width`, `top` or `margin`, every frame has to redo **layout** for that element and often its neighbours. That's expensive, and on a busy page or a cheap phone it drops frames.
+
+`transform` and `opacity` are special: the browser can usually change them in the **composite** step only, without layout or paint. That's why they stay smooth at 60fps (or 120fps on newer screens).
+
+<Callout type="info" title="The golden rule">
+Prefer animating `transform` (translate, scale, rotate) and `opacity`. Reach for anything else only when you have to, and test it on a slow device.
+</Callout>
+
+## A transition, step by step
+
+A transition says "when this property changes, animate to the new value instead of snapping."
+
+```css title="button.css" {6}
+.button {
+  background: #4f46e5;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  transition: transform 250ms ease-out;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+```
+
+Only `transform` is listed in `transition`, so the colour (if it changes) still snaps. Being explicit avoids accidental "transition: all" surprises, like borders animating when you switch themes.
+
+### Different speed in and out
+
+A nice trick: make the "hover in" quick and lively, and the "hover out" slower and calmer. You do it by putting a different `transition` on the hover state:
+
+```css {3,8}
+.button {
+  transform: translateY(0);
+  transition: transform 500ms ease-out; /* leaving: slow */
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  transition: transform 150ms ease-out; /* entering: snappy */
+}
+```
+
+The `transition` on the state you're moving **to** is the one that applies.
+
+## Easing makes or breaks it
+
+`linear` motion looks robotic because nothing in the real world starts and stops instantly. Some quick guidelines:
+
+- **ease-out** for things entering or reacting to the user (fast start, gentle stop).
+- **ease-in** for things leaving the screen.
+- A slight **overshoot** (a "spring") for playful UI, like buttons and toggles.
+
+```css
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.3, 0.7, 0.4, 1.5); /* overshoots a little */
+}
+```
+
+## Play with it
+
+Hover the cards. The first animates `top` (layout), the second `transform`. They look similar here, but open your browser's Performance panel and the difference in work per frame is dramatic. Try changing the easing or durations.
+
+<Playground
+  template="static"
+  height={380}
+  files={{
+    "/index.html": `<link rel="stylesheet" href="/styles.css" />
+<div class="row">
+  <div class="card layout">top: -8px<br/><small>layout every frame</small></div>
+  <div class="card cheap">translateY(-8px)<br/><small>composite only</small></div>
+  <button class="spring">Spring button</button>
+</div>`,
+    "/styles.css": `body { font-family: system-ui; padding: 32px; background: #fbfaf7; }
+.row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+
+.card {
+  position: relative;
+  padding: 20px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e3e0ee;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+/* Animates a layout property */
+.layout { top: 0; transition: top 300ms ease-out; }
+.layout:hover { top: -8px; }
+
+/* Animates transform: cheap and smooth */
+.cheap { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.cheap:hover { transform: translateY(-8px); }
+
+.spring {
+  font: inherit; font-weight: 700;
+  padding: 12px 22px; border: 0; border-radius: 12px;
+  background: #4f46e5; color: white; cursor: pointer;
+  transition: transform 500ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
+}
+.spring:hover { transform: scale(1.08) rotate(-2deg); }
+.spring:active { transform: scale(0.94); transition-duration: 60ms; }`,
+  }}
+/>
+
+## Keyframes for things that loop
+
+Transitions go from A to B when something changes. For anything that plays on its own, like a loading spinner or a pulsing dot, use `@keyframes`:
+
+```css title="pulse.css"
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 1.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
+  to   { box-shadow: 0 0 0 12px rgb(34 197 94 / 0); }
+}
+```
+
+(Yes, that animates `box-shadow`, which is a paint property. On one tiny dot that's fine. Don't do it on a hundred large cards.)
+
+## Respect reduced motion
+
+Some people get dizzy or nauseous from motion on screen, and set **Reduce motion** in their operating system. CSS can read that setting:
+
+```css title="global.css"
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+This doesn't remove the end state, it just makes changes instant. A more careful approach is to write motion only *inside* `@media (prefers-reduced-motion: no-preference)`, so animations are opt-in.
+
+<Callout type="warning">
+Reduced motion isn't "no animation ever". Fades and colour changes are usually fine; it's large movement, parallax, zooming and spinning that cause problems.
+</Callout>
+
+## Key takeaways
+
+- Animate `transform` and `opacity`; avoid animating layout properties like `width`, `top` and `margin`.
+- List the exact properties in `transition` instead of `all`.
+- Good easing (ease-out, a little spring) matters as much as duration.
+- Always honour `prefers-reduced-motion`.
