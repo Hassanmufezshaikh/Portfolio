@@ -1,0 +1,8 @@
+# Deploys are driven by .github/workflows/deploy-netlify.yml (netlify-cli),
+# not by Netlify's Git integration. Next.js runtime is applied automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
