@@ -1,0 +1,134 @@
+---
+title: "RAG from scratch: answer questions over your own documents"
+summary: "Retrieval-augmented generation in plain Python: chunk documents, score them against a question, and build a grounded prompt. Run every step in the browser."
+category: ai
+level: Intermediate
+date: 2026-11-08
+tags: [AI, RAG, Python, LLM]
+---
+
+An LLM knows a lot about the world, but nothing about **your** documents: your company handbook, your product docs, last week's meeting notes. Retrieval-augmented generation (RAG) fixes that without retraining anything:
+
+1. **Retrieve** the few passages most relevant to the question.
+2. **Augment** the prompt by pasting those passages in as context.
+3. **Generate** an answer that's grounded in them.
+
+Let's build each step in plain Python, so there's no magic hiding in a library.
+
+## Step 1: split documents into chunks
+
+Models have a limited context window, and long documents dilute relevance. So we split text into small, overlapping chunks:
+
+```python title="chunk.py"
+def chunk(text: str, size: int = 40, overlap: int = 10) -> list[str]:
+    """Split into chunks of `size` words that overlap by `overlap` words."""
+    words = text.split()
+    step = size - overlap
+    return [" ".join(words[i:i + size]) for i in range(0, max(len(words) - overlap, 1), step)]
+```
+
+The overlap means a sentence cut at a boundary still appears whole in one of the chunks.
+
+## Step 2: score chunks against the question
+
+Real RAG systems turn text into **embeddings** (vectors of numbers) and compare them with cosine similarity. To keep this runnable offline, we'll use a classic stand-in, **TF-IDF**: words that are frequent in a chunk but rare overall count the most. The retrieval logic is identical: turn text into vectors, find the closest ones.
+
+Press **Run**, then try your own question at the bottom.
+
+<PythonRunner
+  title="rag.py"
+  code={`import math, re
+from collections import Counter
+
+DOCS = {
+    "leave-policy.md": """Employees get 24 days of paid leave per year. Up to 5 unused days
+can be carried over to the next year. Leave requests must be approved by your manager
+at least one week in advance, except for sick leave.""",
+    "remote-work.md": """Remote work is allowed up to 3 days a week. Core hours are 11am to
+4pm IST, when everyone should be reachable. Equipment for home offices can be
+reimbursed up to 15,000 INR once a year.""",
+    "expenses.md": """Travel expenses are reimbursed within 30 days. Submit receipts in the
+finance portal. Meals during business travel are covered up to 1,500 INR per day.""",
+}
+
+def tokenize(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+def chunk(text, size=40, overlap=10):
+    words = text.split()
+    step = size - overlap
+    return [" ".join(words[i:i + size]) for i in range(0, max(len(words) - overlap, 1), step)]
+
+# Build the index: (source, chunk text, term counts)
+chunks = [(src, c, Counter(tokenize(c))) for src, doc in DOCS.items() for c in chunk(doc)]
+df = Counter(t for _, _, tf in chunks for t in tf)          # document frequency
+N = len(chunks)
+idf = {t: math.log((N + 1) / (n + 1)) + 1 for t, n in df.items()}
+
+def vec(tf):
+    return {t: c * idf.get(t, 0) for t, c in tf.items()}
+
+def cosine(a, b):
+    dot = sum(a[t] * b.get(t, 0) for t in a)
+    na = math.sqrt(sum(v * v for v in a.values()))
+    nb = math.sqrt(sum(v * v for v in b.values()))
+    return dot / (na * nb) if na and nb else 0.0
+
+def retrieve(question, k=2):
+    q = vec(Counter(tokenize(question)))
+    scored = sorted(((cosine(q, vec(tf)), src, text) for src, text, tf in chunks), reverse=True)
+    return scored[:k]
+
+question = "How many leave days can I carry over?"
+for score, src, text in retrieve(question):
+    print(f"{score:.2f}  {src}: {text[:70]}…")
+`}
+/>
+
+The leave policy should come out on top. Try "Can I get my home office chair reimbursed?" and the remote-work document should win instead.
+
+## Step 3: build a grounded prompt
+
+Now paste the retrieved chunks into the prompt, and tell the model to answer **only** from them:
+
+```python title="prompt.py" {6-8}
+def build_prompt(question: str, hits: list[tuple]) -> str:
+    context = "\n\n".join(f"[{src}]\n{text}" for _, src, text in hits)
+    return f"""Answer the question using only the context below.
+Cite the source file in brackets after each fact.
+
+If the answer is not in the context, say "I don't know based on the documents."
+
+Context:
+{context}
+
+Question: {question}
+Answer:"""
+```
+
+The highlighted instruction is important: without it, the model happily fills gaps with confident guesses. Asking for citations also lets users check the answer.
+
+Then send that prompt to any LLM. The model's job is now reading comprehension, not memory, which it's much better at.
+
+## Going from toy to production
+
+The structure stays the same; each piece gets upgraded:
+
+| Toy version | Production version |
+|---|---|
+| TF-IDF vectors | Embedding model (e.g. Gemini, OpenAI or open-source embeddings) |
+| Python list | Vector database (pgvector, Chroma, Qdrant, Pinecone) |
+| Fixed word chunks | Chunk by headings/paragraphs, with metadata |
+| Top-k cosine | Hybrid search (keyword + vector) and a re-ranker |
+| Trust the answer | Evaluate with a test set of questions and expected sources |
+
+<Callout type="psst" title="Most RAG problems are retrieval problems">
+When a RAG app gives a bad answer, check what it **retrieved** before blaming the model. If the right chunk isn't in the context, no prompt will save you. Log the retrieved chunks for every question.
+</Callout>
+
+## Key takeaways
+
+- RAG = retrieve relevant chunks, put them in the prompt, generate a grounded answer.
+- Chunk with overlap; keep the source with every chunk.
+- Retrieval quality decides answer quality, so measure it.
+- Tell the model to answer only from the context and to cite sources.
