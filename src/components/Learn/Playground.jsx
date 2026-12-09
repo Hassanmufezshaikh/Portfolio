@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useInView } from "react-intersection-observer";
 import { useTheme } from "../../providers/ThemeProvider";
+import useMediaQuery from "../../lib/useMediaQuery";
 import styles from "./Learn.module.css";
 
 /* Live code editor + preview (CodeSandbox Sandpack).
@@ -46,6 +47,9 @@ const darkTheme = {
 export default function Playground({ template = "static", files, height = 360, caption, showConsole = false }) {
   const { theme } = useTheme();
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: "400px" });
+  // Sandpack stacks editor above preview on phones; a shorter editor keeps it usable.
+  const isPhone = useMediaQuery("(max-width: 640px)");
+  const editorHeight = isPhone ? Math.min(height, 260) : height;
 
   return (
     <figure ref={ref} className={styles.playground}>
@@ -55,7 +59,7 @@ export default function Playground({ template = "static", files, height = 360, c
           files={files}
           theme={theme === "dark" ? darkTheme : lightTheme}
           options={{
-            editorHeight: height,
+            editorHeight,
             showLineNumbers: true,
             showTabs: true,
             wrapContent: true,
@@ -64,7 +68,7 @@ export default function Playground({ template = "static", files, height = 360, c
           }}
         />
       ) : (
-        <div className={styles.playgroundLoading} style={{ height }}>Loading playground…</div>
+        <div className={styles.playgroundLoading} style={{ height: editorHeight }}>Loading playground…</div>
       )}
       {caption && <figcaption className={styles.figcaption}>{caption}</figcaption>}
     </figure>

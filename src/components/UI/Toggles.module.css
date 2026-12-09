@@ -66,3 +66,11 @@
 .muted {
   color: var(--color-muted);
 }
+
+/* 44px tap targets on touch screens */
+@media (pointer: coarse) {
+  .iconBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
