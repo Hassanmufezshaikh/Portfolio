@@ -95,7 +95,7 @@
 /* Cards */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 22px;
 }
 
@@ -577,6 +577,15 @@
   font-size: var(--text-sm);
 }
 
+/* Wide tables scroll sideways on phones instead of being clipped */
+@media (max-width: 768px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 .prose th,
 .prose td {
   padding: 10px 12px;
@@ -721,6 +730,16 @@
 
 @media (hover: none) {
   .copyBtn { opacity: 1; }
+  .prose :global(.heading-anchor) { opacity: 0.5; }
+}
+
+/* Comfortable tap targets on touch screens */
+@media (pointer: coarse) {
+  .chips button,
+  .runBtn,
+  .runnerGhost {
+    min-height: 44px;
+  }
 }
 
 /* ---------- Callouts ---------- */

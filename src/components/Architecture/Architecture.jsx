@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ReactFlow,
   Background,
@@ -11,6 +11,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/base.css";
 import SectionLabel from "../UI/SectionLabel";
+import useMediaQuery from "../../lib/useMediaQuery";
 import content from "../../content/architecture.json";
 import styles from "./Architecture.module.css";
 
@@ -18,18 +19,6 @@ import styles from "./Architecture.module.css";
    React UI → REST → FastAPI → agent triage → RAG / tools / Gemini → checks → response.
    The diagram is read-only (no drag, pan or zoom) so the page keeps scrolling normally;
    each step is a button that explains what happens there. */
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const update = () => setMatches(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, [query]);
-  return matches;
-}
 
 /* Handles on all four sides; the layout decides which pair an edge uses. */
 const SIDES = [
