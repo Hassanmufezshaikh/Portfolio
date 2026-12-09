@@ -33,11 +33,23 @@
 }
 
 .canvasMobile {
-  height: 700px;
+  /* Shorter than the screen so there is always page around it to swipe on */
+  height: min(640px, 85svh);
 }
 
 .canvas :global(.react-flow__pane) {
   cursor: default;
+}
+
+/* React Flow's base.css sets touch-action: none on the pane, which stops the
+   browser scrolling the page when a swipe starts on the diagram. The diagram is
+   read-only (no pan/zoom/drag), so hand touch gestures back to the page. */
+.canvas :global(.react-flow),
+.canvas :global(.react-flow__renderer),
+.canvas :global(.react-flow__pane),
+.canvas :global(.react-flow__viewport),
+.canvas :global(.react-flow__node) {
+  touch-action: pan-y pinch-zoom;
 }
 
 .canvas :global(.react-flow) {
